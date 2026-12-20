@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Bookmark,
   Briefcase,
+  Calculator,
   Check,
   ChevronDown,
   Copy,
@@ -361,7 +362,7 @@ export function IsonilCardPage() {
 
   // Refined Architectural Smoked-Obsidian & Satin-Crystal Glass system (minimalist clarity)
   const uniformStandardBtnClass =
-    'isonil-btn isonil-glass-tile group w-full min-w-0 min-h-[68px] min-[390px]:min-h-[72px] sm:min-h-[76px] px-3 sm:px-4 py-3 sm:py-3.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-xs sm:text-[13px] font-medium flex flex-col items-center justify-center gap-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer';
+    'isonil-btn isonil-glass-tile group w-full min-w-0 min-h-[68px] min-[390px]:min-h-[72px] sm:min-h-[76px] px-1.5 min-[400px]:px-3 sm:px-4 py-3 sm:py-3.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-[10.5px] min-[375px]:text-[11.5px] min-[400px]:text-xs sm:text-[13px] font-medium flex flex-col items-center justify-center gap-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer';
 
   const utilityActionBtnClass =
     'isonil-btn isonil-glass-tile group w-full min-h-[48px] px-3.5 py-2.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer';
@@ -587,19 +588,19 @@ export function IsonilCardPage() {
                 aria-label={t.sections.quickActions}
                 className={langAnimClass || undefined}
               >
-                {/* Calm 2-Column Action Tiles: (Call | WhatsApp) -> (Email | Website) -> (Company Profile | Map) -> Client Portal */}
+                {/* Clean 2-Column Action Grid: (Call | WhatsApp) -> (Email | Website) -> (Thermal Calculator | Request a Quote) -> (Company Profile | Map Location) */}
                 <div className="grid grid-cols-2 gap-2.5 min-[390px]:gap-3 sm:gap-3.5">
-                  {/* 1. Call */}
+                  {/* Row 1: Call */}
                   <a
                     href={ISONIL_CONTACT.phoneHref}
                     aria-label={t.aria.callAction}
                     className={`isonil-enter isonil-delay-2 ${uniformStandardBtnClass}`}
                   >
                     <Phone strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="leading-tight text-balance">{t.actions.call}</span>
+                    <span className="leading-tight whitespace-nowrap">{t.actions.call}</span>
                   </a>
 
-                  {/* 2. WhatsApp */}
+                  {/* Row 1: WhatsApp */}
                   <a
                     href={whatsappDirectHref}
                     target="_blank"
@@ -608,20 +609,20 @@ export function IsonilCardPage() {
                     className={`isonil-enter isonil-delay-3 ${uniformStandardBtnClass}`}
                   >
                     <MessageCircle strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="leading-tight text-balance">{t.actions.whatsapp}</span>
+                    <span className="leading-tight whitespace-nowrap">{t.actions.whatsapp}</span>
                   </a>
 
-                  {/* 3. Email */}
+                  {/* Row 2: Email */}
                   <a
                     href={emailDirectHref}
                     aria-label={t.aria.emailAction}
                     className={`isonil-enter isonil-delay-4 ${uniformStandardBtnClass}`}
                   >
                     <Mail strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="leading-tight text-balance">{t.actions.email}</span>
+                    <span className="leading-tight whitespace-nowrap">{t.actions.email}</span>
                   </a>
 
-                  {/* 4. Website */}
+                  {/* Row 2: Website */}
                   <a
                     href={ISONIL_CONTACT.websiteUrl}
                     target="_blank"
@@ -630,57 +631,84 @@ export function IsonilCardPage() {
                     className={`isonil-enter isonil-delay-5 ${uniformStandardBtnClass}`}
                   >
                     <Globe strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="leading-tight text-balance">{t.actions.website}</span>
+                    <span className="leading-tight whitespace-nowrap">{t.actions.website}</span>
                   </a>
 
-                  {/* 5. Company Profile */}
+                  {/* Row 3: Thermal Calculator */}
+                  <a
+                    href={ISONIL_CONTACT.thermalCalculatorUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t.aria.thermalCalculatorAction}
+                    className={`relative isonil-enter isonil-delay-6 ${uniformStandardBtnClass}`}
+                  >
+                    <ArrowUpRight strokeWidth={1.6} aria-hidden="true" className="absolute top-2 end-2 w-3.5 h-3.5 text-[#8B9EAD]/75 group-hover:text-[#7ADAE9] transition-colors rtl:-scale-x-100 pointer-events-none" />
+                    <Calculator strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
+                    <span className="leading-tight whitespace-nowrap">{t.actions.thermalCalculator}</span>
+                  </a>
+
+                  {/* Row 3: Request a Quote */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerSubtleHaptic();
+                      setInquiryModalOpen(true);
+                    }}
+                    aria-haspopup="dialog"
+                    aria-label={t.aria.requestQuoteAction}
+                    className={`isonil-enter isonil-delay-7 ${uniformStandardBtnClass}`}
+                  >
+                    <Briefcase strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
+                    <span className="leading-tight whitespace-nowrap">{t.actions.requestQuote}</span>
+                  </button>
+
+                  {/* Row 4: Company Profile */}
                   <a
                     href={ISONIL_CONTACT.companyProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.companyProfileAction}
-                    className={`isonil-enter isonil-delay-6 ${uniformStandardBtnClass}`}
+                    className={`isonil-enter isonil-delay-8 ${uniformStandardBtnClass}`}
                   >
                     <FileText strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="leading-tight text-balance">{t.actions.companyProfile}</span>
+                    <span className="leading-tight whitespace-nowrap">{t.actions.companyProfile}</span>
                   </a>
 
-                  {/* 6. Location on Map */}
+                  {/* Row 4: Map Location */}
                   <a
                     href={ISONIL_CONTACT.mapsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.locationAction}
-                    className={`isonil-enter isonil-delay-7 ${uniformStandardBtnClass}`}
+                    className={`isonil-enter isonil-delay-9 ${uniformStandardBtnClass}`}
                   >
                     <MapPin strokeWidth={1.55} className="isonil-btn-icon w-[19px] h-[19px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="leading-tight text-balance">{t.actions.location}</span>
+                    <span className="leading-tight whitespace-nowrap">{t.actions.location}</span>
                   </a>
 
-                  {/* 7. Client Portal (Sleek full-width horizontal glass bar bridging tile matrix and primary CTAs) */}
+                  {/* Row 5: Full-Width Client Portal */}
                   <div className="col-span-2">
                     <a
                       href={ISONIL_CONTACT.clientPortalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t.aria.clientPortalAction}
-                      className="isonil-enter isonil-delay-8 isonil-btn isonil-glass-tile group w-full min-h-[52px] px-4 py-2.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
+                      className="isonil-enter isonil-delay-10 isonil-btn isonil-glass-tile group w-full min-h-[52px] px-4 py-2.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
                     >
                       <LayoutDashboard strokeWidth={1.55} className="isonil-btn-icon w-[18px] h-[18px] text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                      <span className="leading-tight">{t.actions.clientPortal}</span>
-                      <ArrowUpRight strokeWidth={1.6} className="w-3.5 h-3.5 text-[#8B9EAD]/80 group-hover:text-[#7ADAE9] transition-colors rtl:-scale-x-100 shrink-0" />
+                      <span className="leading-tight whitespace-nowrap">{t.actions.clientPortal}</span>
+                      <ArrowUpRight strokeWidth={1.6} aria-hidden="true" className="w-3.5 h-3.5 text-[#8B9EAD]/80 group-hover:text-[#7ADAE9] transition-colors rtl:-scale-x-100 shrink-0" />
                     </a>
                   </div>
                 </div>
 
-                {/* Executive Conversion Suite: Separated cleanly for visual breathing room */}
+                {/* Row 6: Full-Width Save Contact CTA (highlighted cyan border) */}
                 <div className="mt-4 pt-4 border-t border-[#DCE8F2]/10 space-y-2.5 no-print">
-                  {/* 8. Save Contact (Client-side vCard Blob download — zero server/cookie dependency on Safari & iOS) */}
                   <button
                     type="button"
                     onClick={handleSaveContact}
                     aria-label={t.aria.saveContactAction}
-                    className={`isonil-enter isonil-delay-9 isonil-btn-primary w-full min-h-[52px] px-4 py-2.5 rounded-[14px] backdrop-blur-xl text-[#F8FAFC] text-sm font-semibold ${
+                    className={`isonil-enter isonil-delay-11 isonil-btn-primary w-full min-h-[52px] px-4 py-2.5 rounded-[14px] backdrop-blur-xl text-[#F8FAFC] text-sm font-semibold ${
                       isRtl ? '' : 'tracking-[0.015em]'
                     } flex items-center justify-center gap-2.5 shadow-[0_14px_30px_-14px_rgba(69,196,220,0.34),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(69,196,220,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer ${
                       contactSavedFeedback
@@ -699,21 +727,6 @@ export function IsonilCardPage() {
                         <span className="whitespace-nowrap">{t.actions.saveContact}</span>
                       </>
                     )}
-                  </button>
-
-                  {/* 9. Structured B2B Project Inquiry / Quote Composer */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      triggerSubtleHaptic();
-                      setInquiryModalOpen(true);
-                    }}
-                    aria-haspopup="dialog"
-                    aria-label={t.aria.requestQuoteAction}
-                    className="isonil-enter isonil-delay-10 isonil-btn isonil-glass-veil group w-full min-h-[46px] px-4 py-2.5 rounded-[13px] border text-[#D0DCE6] hover:text-white text-xs sm:text-[13px] font-medium flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
-                  >
-                    <Briefcase strokeWidth={1.65} className="isonil-btn-icon w-4 h-4 text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-                    <span className="truncate">{t.actions.requestQuote}</span>
                   </button>
                 </div>
               </section>

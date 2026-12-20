@@ -36,6 +36,7 @@ export interface CardTranslation {
     close: string;
     requestQuote: string;
     copyAllDetails: string;
+    thermalCalculator: string;
   };
   aria: {
     callAction: string;
@@ -60,6 +61,7 @@ export interface CardTranslation {
     qrCodeImage: string;
     jumpToQrAction: string;
     logoAlt: string;
+    thermalCalculatorAction: string;
   };
   sections: {
     quickActions: string;
@@ -233,9 +235,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       whatsapp: 'WhatsApp',
       email: 'E-mail',
       website: 'Site web',
-      companyProfile: 'Profil de l’entreprise',
+      companyProfile: 'Profil entreprise',
       clientPortal: 'Portail Clients',
-      location: 'Localisation sur la carte',
+      location: 'Localisation',
       saveContact: 'Enregistrer le contact',
       contactReady: 'Fiche prête',
       shareCard: 'Partager la carte',
@@ -248,8 +250,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       downloadQr: 'Télécharger PNG',
       jumpToQr: 'QR Code',
       close: 'Fermer',
-      requestQuote: 'Demande de devis & projet',
+      requestQuote: 'Demande de devis',
       copyAllDetails: 'Copier tout',
+      thermalCalculator: 'Calculateur Thermique',
     },
     aria: {
       callAction: 'Appeler ISONIL au +212 710 738 409',
@@ -274,6 +277,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       qrCodeImage: 'Code QR permanent vers https://carte.isonil.com/',
       jumpToQrAction: 'Descendre directement vers le QR Code',
       logoAlt: 'Logo officiel ISONIL',
+      thermalCalculatorAction: 'Ouvrir le calculateur thermique ISONIL dans un nouvel onglet',
     },
     sections: {
       quickActions: 'Contact direct',
@@ -455,7 +459,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       website: 'Website',
       companyProfile: 'Company Profile',
       clientPortal: 'Client Portal',
-      location: 'Location on Map',
+      location: 'Map Location',
       saveContact: 'Save Contact',
       contactReady: 'Contact ready',
       shareCard: 'Share Card',
@@ -468,8 +472,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       downloadQr: 'Download PNG',
       jumpToQr: 'QR Code',
       close: 'Close',
-      requestQuote: 'Project & Quote Inquiry',
+      requestQuote: 'Request a Quote',
       copyAllDetails: 'Copy all',
+      thermalCalculator: 'Thermal Calculator',
     },
     aria: {
       callAction: 'Call ISONIL at +212 710 738 409',
@@ -494,6 +499,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       qrCodeImage: 'Permanent QR code linking to https://carte.isonil.com/',
       jumpToQrAction: 'Scroll directly to the QR Code',
       logoAlt: 'Official ISONIL logo',
+      thermalCalculatorAction: 'Open the ISONIL Thermal Calculator in a new tab',
     },
     sections: {
       quickActions: 'Direct Actions',
@@ -673,7 +679,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       whatsapp: 'واتساب',
       email: 'البريد الإلكتروني',
       website: 'الموقع الإلكتروني',
-      companyProfile: 'بروفايل الشركة',
+      companyProfile: 'البروفايل',
       clientPortal: 'بوابة العملاء',
       location: 'الموقع على الخريطة',
       saveContact: 'حفظ جهة الاتصال',
@@ -688,8 +694,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       downloadQr: 'تنزيل PNG',
       jumpToQr: 'رمز QR',
       close: 'إغلاق',
-      requestQuote: 'تواصل مهني وطلب عرض سعر',
+      requestQuote: 'طلب عرض سعر',
       copyAllDetails: 'نسخ الكل',
+      thermalCalculator: 'الحاسبة الحرارية',
     },
     aria: {
       callAction: 'الاتصال بشركة ISONIL على الرقم +212 710 738 409',
@@ -714,6 +721,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       qrCodeImage: 'رمز QR دائم يفتح الرابط https://carte.isonil.com/',
       jumpToQrAction: 'الانتقال مباشرة إلى رمز QR',
       logoAlt: 'الشعار الرسمي لشركة ISONIL',
+      thermalCalculatorAction: 'فتح الحاسبة الحرارية لشركة ISONIL في تبويب جديد',
     },
     sections: {
       quickActions: 'التواصل السريع',

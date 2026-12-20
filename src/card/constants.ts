@@ -29,6 +29,7 @@ export const ISONIL_CONTACT = {
   companyProfileUrl: 'https://profile.isonil.com/',
   clientPortalUrl: 'https://portal.isonil.com/',
   clientPortalDisplay: 'portal.isonil.com',
+  thermalCalculatorUrl: 'https://calc.isonil.com/',
   // Replace with exact company social page URLs
   socialLinks: {
     linkedin: 'https://www.linkedin.com/company/isonil',
