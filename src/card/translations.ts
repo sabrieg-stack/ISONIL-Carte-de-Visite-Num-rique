@@ -65,6 +65,10 @@ export interface CardTranslation {
   };
   sections: {
     quickActions: string;
+    groupContact: string;
+    groupDigitalServices: string;
+    groupCompanyInfo: string;
+    groupDigitalCard: string;
     contactDetails: string;
     contactDetailsHint: string;
     followUs: string;
@@ -224,7 +228,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       "Carte de visite numérique officielle d’ISONIL — Solutions d'Isolation Thermique Industrielle au Maroc, Direction Générale à El Jadida.",
     cardKicker: 'Carte de Visite Numérique Officielle',
     displayName: 'Direction Générale',
-    businessActivity: "Solutions d'Isolation Thermique\nIndustrielle au Maroc",
+    businessActivity: "Solutions d'Isolation Thermique Industrielle",
     cityCountry: 'El Jadida - Maroc',
     languageSelectorAria: 'Choisir la langue de la carte',
     skipToContent: 'Aller directement à la carte de contact',
@@ -281,6 +285,10 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
     },
     sections: {
       quickActions: 'Contact direct',
+      groupContact: 'Contact',
+      groupDigitalServices: 'Services numériques',
+      groupCompanyInfo: 'Informations société',
+      groupDigitalCard: 'Carte de visite numérique',
       contactDetails: 'Coordonnées officielles',
       contactDetailsHint: 'Téléphone, e-mail, portail & adresse',
       followUs: 'Suivez-nous',
@@ -446,7 +454,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       'Official digital business card of ISONIL — Industrial Thermal Insulation Solutions in Morocco, General Management in El Jadida.',
     cardKicker: 'Official Digital Business Card',
     displayName: 'General Management',
-    businessActivity: 'Industrial Thermal Insulation\nSolutions in Morocco',
+    businessActivity: 'Industrial Thermal Insulation Solutions',
     cityCountry: 'El Jadida - Morocco',
     languageSelectorAria: 'Choose card language',
     skipToContent: 'Skip to contact card',
@@ -503,6 +511,10 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
     },
     sections: {
       quickActions: 'Direct Actions',
+      groupContact: 'Contact',
+      groupDigitalServices: 'Digital Services',
+      groupCompanyInfo: 'Company Information',
+      groupDigitalCard: 'Digital Business Card',
       contactDetails: 'Official Contact Details',
       contactDetailsHint: 'Phone, email, portal & address',
       followUs: 'Follow us',
@@ -668,7 +680,7 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       'بطاقة التعريف الرقمية الرسمية لشركة ISONIL — حلول العزل الحراري الصناعي في المغرب، الإدارة العامة في الجديدة.',
     cardKicker: 'بطاقة التعريف الرقمية الرسمية',
     displayName: 'الإدارة العامة',
-    businessActivity: 'حلول العزل الحراري\nالصناعي في المغرب',
+    businessActivity: 'حلول العزل الحراري الصناعي',
     cityCountry: 'الجديدة - المغرب',
     languageSelectorAria: 'اختيار لغة البطاقة',
     skipToContent: 'الانتقال مباشرة إلى بطاقة التواصل',
@@ -725,6 +737,10 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
     },
     sections: {
       quickActions: 'التواصل السريع',
+      groupContact: 'التواصل المباشر',
+      groupDigitalServices: 'خدماتنا الرقمية',
+      groupCompanyInfo: 'معلومات الشركة',
+      groupDigitalCard: 'بطاقة التواصل الرقمية',
       contactDetails: 'بيانات التواصل الرسمية',
       contactDetailsHint: 'الهاتف، البريد، البوابة والعنوان',
       followUs: 'تابعنا',

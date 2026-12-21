@@ -48,8 +48,8 @@ function triggerFileDownload(href: string, filename: string): void {
 }
 
 /**
- * Renders the permanent canonical QR code to a transparent 1024x1024 PNG Blob
- * and triggers an in-memory download compatible with desktop & mobile Safari.
+ * Renders the permanent canonical QR code to a crisp 1024x1024 PNG Blob
+ * (#79C8E8 cyan modules on #0B192C deep navy quiet zone) compatible with desktop & mobile Safari.
  */
 export async function downloadPermanentQrPng(filename: string): Promise<void> {
   const qrOptions = {
@@ -57,8 +57,8 @@ export async function downloadPermanentQrPng(filename: string): Promise<void> {
     margin: 4,
     errorCorrectionLevel: 'H' as const,
     color: {
-      dark: '#45C4DC',
-      light: '#00000000',
+      dark: '#79C8E8',
+      light: '#0B192C',
     },
   };
 

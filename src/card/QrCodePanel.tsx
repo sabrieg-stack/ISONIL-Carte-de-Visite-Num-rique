@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Bookmark, Check, Copy, Download, Maximize2, Share2, X } from 'lucide-react';
+import { Check, Copy, Download, Maximize2, X } from 'lucide-react';
 import { ISONIL_CONTACT } from './constants';
 import { buildPermanentQrMatrix, downloadPermanentQrPng } from './qrUtils';
 import type { CardTranslation } from './translations';
@@ -10,9 +10,6 @@ interface QrCodePanelProps {
   langAnimClass?: string;
   onNotify: (message: string) => void;
   onCopyUrl: () => void;
-  onShareCard?: () => void;
-  onOpenFavorites?: () => void;
-  isFavorite?: boolean;
   urlCopied: boolean;
 }
 
@@ -21,9 +18,6 @@ export function QrCodePanel({
   langAnimClass = '',
   onNotify,
   onCopyUrl,
-  onShareCard,
-  onOpenFavorites,
-  isFavorite = false,
   urlCopied,
 }: QrCodePanelProps) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -33,6 +27,7 @@ export function QrCodePanel({
 
   // Permanent QR code matrix — never mutates when language changes
   const qrMatrix = useMemo(() => buildPermanentQrMatrix(), []);
+  const isRtl = t.dir === 'rtl';
 
   const handleCloseExpanded = useCallback(() => {
     setIsExpanded(false);
@@ -62,179 +57,163 @@ export function QrCodePanel({
     <>
       <section
         aria-labelledby="isonil-qr-heading"
-        className="isonil-glass-shell flex flex-col justify-between rounded-2xl border ring-1 ring-white/[0.03] p-4 min-[390px]:p-5 sm:p-6.5 h-full min-w-0"
+        className="isonil-glass-shell relative overflow-hidden flex flex-col rounded-2xl border p-5 sm:p-6 min-w-0"
       >
-        <div>
-          <div className={`min-w-0 text-center lg:text-start ${langAnimClass}`}>
-            <h2
-              id="isonil-qr-heading"
-              className="text-base sm:text-lg font-semibold text-[#F8FAFC] tracking-tight"
+        <div className="relative z-10 flex flex-col items-center text-center">
+          {/* Clean Gold Section Header */}
+          <div className={`w-full flex items-center gap-3 mb-2.5 ${langAnimClass}`}>
+            <span aria-hidden="true" className="isonil-gold-rule-start h-px flex-1" />
+            <p
+              className={`text-[#DFC57B] font-semibold shrink-0 ${
+                isRtl ? 'text-xs' : 'text-[10.5px] uppercase tracking-[0.16em]'
+              }`}
             >
-              {t.sections.qrTitle}
-            </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#AEBECC] leading-relaxed">
-              {t.sections.qrSubtitle}
+              {t.sections.groupDigitalCard}
             </p>
+            <span aria-hidden="true" className="isonil-gold-rule-end h-px flex-1" />
           </div>
 
-          {/* Transparent-background QR emblem in exact icon cyan (#45C4DC, 8.35:1 contrast on #131C24) */}
-          <div className="mt-5 sm:mt-6 flex flex-col items-center">
-            <button
-              type="button"
-              onClick={() => setIsExpanded(true)}
-              aria-haspopup="dialog"
-              aria-label={`${t.actions.enlargeQr} — ${t.aria.qrCodeImage}`}
-              className="isonil-qr-frame group relative w-full max-w-[208px] min-[390px]:max-w-[224px] sm:max-w-[244px] rounded-2xl bg-transparent border border-[#45C4DC]/45 hover:border-[#7ADAE9]/80 p-3.5 sm:p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
-            >
-              <div className="w-full aspect-square">
-                <div className="qr-svg-container w-full h-full">
-                  <svg
-                    aria-hidden="true"
-                    viewBox={`0 0 ${qrMatrix.viewBoxSize} ${qrMatrix.viewBoxSize}`}
-                    xmlns="http://www.w3.org/2000/svg"
-                    shapeRendering="crispEdges"
-                  >
-                    <path d={qrMatrix.pathData} className="fill-[#45C4DC] group-hover:fill-[#7ADAE9] transition-colors duration-200" />
-                  </svg>
-                </div>
-              </div>
-              <span className="sr-only">{t.actions.enlargeQr}</span>
-            </button>
+          <h2
+            id="isonil-qr-heading"
+            className={`text-base font-semibold text-[#F8FAFC] tracking-tight ${langAnimClass}`}
+          >
+            {t.sections.qrTitle}
+          </h2>
+          <p className={`mt-1 text-xs text-[#9EB2C6] leading-relaxed max-w-[250px] ${langAnimClass}`}>
+            {t.sections.qrSubtitle}
+          </p>
 
-            <p
-              className={`mt-3 text-[#96AAB9] select-none ${
-                t.dir === 'rtl'
-                  ? 'text-[11px] sm:text-xs font-medium'
-                  : 'text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em]'
-              } ${langAnimClass}`.trim()}
-            >
-              {t.sections.qrScanCaption}
-            </p>
-
-            {/* Structured permanent canonical link bar */}
-            <div className={`isonil-glass-well mt-4 w-full rounded-xl border px-3 sm:px-3.5 py-2.5 ${langAnimClass}`}>
-              <p className="text-[11px] font-medium text-[#8B9EAD]">{t.sections.permanentLinkLabel}</p>
-              <div className="mt-0.5 flex flex-wrap min-[360px]:flex-nowrap items-center justify-between gap-2">
-                <a
-                  href={ISONIL_CONTACT.cardCanonicalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  dir="ltr"
-                  className="ltr-isolate font-mono text-[11px] min-[390px]:text-xs sm:text-[13px] font-medium text-[#66D1E6] hover:text-[#7ADAE9] transition-colors truncate min-w-0"
+          {/* Scannable Permanent QR Code in matching cyan #79C8E8 on deep #081322 */}
+          <button
+            type="button"
+            onClick={() => setIsExpanded(true)}
+            aria-haspopup="dialog"
+            aria-label={`${t.actions.enlargeQr} — ${t.aria.qrCodeImage}`}
+            className="isonil-qr-frame group relative mt-5 w-full max-w-[210px] sm:max-w-[220px] rounded-2xl bg-[#081322] border border-[#79C8E8]/45 hover:border-[#79C8E8]/85 p-3 shadow-[0_14px_30px_-18px_rgba(121,200,232,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#79C8E8] cursor-pointer"
+          >
+            <div className="w-full aspect-square">
+              <div className="qr-svg-container w-full h-full">
+                <svg
+                  aria-hidden="true"
+                  viewBox={`0 0 ${qrMatrix.viewBoxSize} ${qrMatrix.viewBoxSize}`}
+                  xmlns="http://www.w3.org/2000/svg"
+                  shapeRendering="crispEdges"
                 >
-                  {ISONIL_CONTACT.cardCanonicalUrl}
-                </a>
-                <button
-                  type="button"
-                  onClick={onCopyUrl}
-                  aria-label={t.aria.copyCardUrl}
-                  className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-1 px-2.5 rounded-lg text-[11.5px] sm:text-xs font-medium text-[#66D1E6] hover:bg-white/[0.08] hover:text-[#7ADAE9] inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
-                >
-                  {urlCopied ? (
-                    <>
-                      <Check strokeWidth={1.75} className="isonil-check-pop w-4 h-4 text-[#7ADAE9]" />
-                      <span className="text-[#7ADAE9]">{t.actions.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy strokeWidth={1.65} className="w-4 h-4" />
-                      <span>{t.actions.copyLink}</span>
-                    </>
-                  )}
-                </button>
+                  <path
+                    d={qrMatrix.pathData}
+                    className="fill-[#79C8E8] group-hover:fill-[#9DD8F0] transition-colors duration-200"
+                  />
+                </svg>
               </div>
             </div>
-          </div>
-        </div>
+            <span className="sr-only">{t.actions.enlargeQr}</span>
+          </button>
 
-        {/* Utility actions for scanning, download & mobile share */}
-        <div className={`mt-5 pt-4 border-t border-[#DCE8F2]/10 grid grid-cols-2 gap-2.5 sm:gap-3 no-print ${langAnimClass}`}>
+          <p
+            className={`mt-3 text-[#9EB2C6] select-none ${
+              isRtl
+                ? 'text-xs font-medium'
+                : 'text-[10.5px] font-medium uppercase tracking-[0.2em]'
+            } ${langAnimClass}`.trim()}
+          >
+            {t.sections.qrScanCaption}
+          </p>
+
+          {/* Subtle clean separator */}
+          <div
+            aria-hidden="true"
+            className="my-4 w-full h-px bg-gradient-to-r from-transparent via-[#94B0CC]/20 to-transparent"
+          />
+
+          {/* Direct Permanent Link */}
+          <div className={`w-full ${langAnimClass}`}>
+            <p className="text-[11px] font-medium text-[#94A8BC] text-center mb-2">
+              {t.sections.permanentLinkLabel}
+            </p>
+            <div className="isonil-glass-well w-full rounded-xl border px-3.5 py-2.5 text-center">
+              <a
+                href={ISONIL_CONTACT.cardCanonicalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="ltr-isolate font-mono text-xs sm:text-[12.5px] font-medium text-[#79C8E8] hover:text-[#9DD8F0] transition-colors break-all"
+              >
+                {ISONIL_CONTACT.cardCanonicalUrl}
+              </a>
+            </div>
+          </div>
+
+          {/* Copy Link + Download QR PNG */}
+          <div className={`mt-3 w-full grid grid-cols-2 gap-2.5 no-print ${langAnimClass}`}>
+            <button
+              type="button"
+              onClick={onCopyUrl}
+              aria-label={t.aria.copyCardUrl}
+              className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+            >
+              {urlCopied ? (
+                <>
+                  <Check strokeWidth={1.9} className="isonil-check-pop w-4 h-4 text-[#25D366] shrink-0" />
+                  <span className="text-[#25D366] truncate">{t.actions.copied}</span>
+                </>
+              ) : (
+                <>
+                  <Copy strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#38BDF8] group-hover:text-[#79C8E8] shrink-0" />
+                  <span className="truncate">{t.actions.copyLink}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDownloadPng}
+              disabled={isDownloading}
+              aria-label={t.actions.downloadQr}
+              className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+            >
+              <Download strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#2DD4BF] group-hover:text-[#5EEAD4] shrink-0" />
+              <span className="truncate">{t.actions.downloadQr}</span>
+            </button>
+          </div>
+
+          {/* Quiet Enlarge Action */}
           <button
             type="button"
             onClick={() => setIsExpanded(true)}
             aria-haspopup="dialog"
             aria-label={t.actions.enlargeQr}
-            className="isonil-btn isonil-glass-tile group min-w-0 min-h-[48px] px-2.5 sm:px-3 py-2.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-[11px] min-[370px]:text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
+            className="mt-1.5 no-print min-h-[44px] px-3 rounded-lg text-xs font-medium text-[#94A8BC] hover:text-[#79C8E8] hover:bg-white/[0.04] inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
           >
-            <Maximize2 strokeWidth={1.65} className="isonil-btn-icon w-4 h-4 text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-            <span className="truncate">{t.actions.enlargeQr}</span>
+            <Maximize2 strokeWidth={1.65} className="w-3.5 h-3.5 text-[#79C8E8] shrink-0" />
+            <span>{t.actions.enlargeQr}</span>
           </button>
-
-          <button
-            type="button"
-            onClick={handleDownloadPng}
-            disabled={isDownloading}
-            aria-label={t.actions.downloadQr}
-            className="isonil-btn isonil-glass-tile group min-w-0 min-h-[48px] px-2.5 sm:px-3 py-2.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-[11px] min-[370px]:text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
-          >
-            <Download strokeWidth={1.65} className="isonil-btn-icon w-4 h-4 text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-            <span className="truncate">{t.actions.downloadQr}</span>
-          </button>
-
-          {onShareCard && (
-            <button
-              type="button"
-              onClick={onShareCard}
-              aria-label={t.aria.shareCardAction}
-              className={`lg:hidden ${
-                onOpenFavorites ? '' : 'col-span-2'
-              } isonil-btn isonil-glass-tile group min-w-0 min-h-[48px] px-2.5 sm:px-3 py-2.5 rounded-[14px] border text-[#EBF1F6] hover:text-white text-[11px] min-[370px]:text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer`}
-            >
-              <Share2 strokeWidth={1.65} className="isonil-btn-icon w-4 h-4 text-[#45C4DC] group-hover:text-[#7ADAE9] shrink-0" />
-              <span className="truncate">{t.actions.shareCard}</span>
-            </button>
-          )}
-
-          {onOpenFavorites && (
-            <button
-              type="button"
-              onClick={onOpenFavorites}
-              aria-haspopup="dialog"
-              aria-label={t.aria.favoritesAction}
-              className={`lg:hidden isonil-btn group min-w-0 min-h-[48px] px-2.5 sm:px-3 py-2.5 rounded-[14px] border text-[11px] min-[370px]:text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer ${
-                isFavorite
-                  ? 'border-[#E50914]/45 bg-[#E50914]/14 backdrop-blur-md text-[#F8FAFC] hover:bg-[#E50914]/20 active:bg-[#E50914]/24 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-                  : 'isonil-glass-tile text-[#EBF1F6] hover:text-white'
-              }`}
-            >
-              <Bookmark
-                strokeWidth={1.65}
-                className={`isonil-btn-icon w-4 h-4 shrink-0 ${
-                  isFavorite ? 'fill-[#E50914] text-[#E50914]' : 'text-[#45C4DC] group-hover:text-[#7ADAE9]'
-                }`}
-              />
-              <span className="truncate">
-                {isFavorite ? t.actions.savedInFavorites : t.actions.addToFavorites}
-              </span>
-            </button>
-          )}
         </div>
       </section>
 
-      {/* Fullscreen High-Contrast Scan Modal (Accessible bottom sheet on mobile, dialog on desktop) */}
+      {/* Fullscreen High-Contrast Scan Modal */}
       {isExpanded && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="isonil-qr-modal-title"
-          className="isonil-backdrop-enter fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#05090D]/72 backdrop-blur-md p-0 sm:p-4"
+          className="isonil-backdrop-enter fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#040B14]/80 backdrop-blur-md p-0 sm:p-4"
           onClick={handleCloseExpanded}
         >
           <div
             ref={dialogRef}
             {...sheetTouchHandlers}
-            className="isonil-sheet-enter isonil-glass-sheet overscroll-contain w-full sm:max-w-sm max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border ring-1 ring-white/[0.04] p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[#F8FAFC]"
+            className="isonil-sheet-enter isonil-glass-sheet overscroll-contain w-full sm:max-w-sm max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-[#F8FAFC]"
             onClick={(event) => event.stopPropagation()}
           >
             <div
-              className="sm:hidden w-10 h-1.5 bg-[#C8D4DF]/35 rounded-full mx-auto mb-4"
+              className="sm:hidden w-10 h-1.5 bg-[#CBD5E1]/35 rounded-full mx-auto mb-4"
               aria-hidden="true"
             />
 
             <div className="flex items-center justify-between gap-3">
               <h3
                 id="isonil-qr-modal-title"
-                className="text-base font-semibold text-[#F8FAFC] text-start"
+                className="text-base font-semibold text-[#DFC57B] text-start"
               >
                 {t.qrModal.title}
               </h3>
@@ -243,15 +222,15 @@ export function QrCodePanel({
                 type="button"
                 onClick={handleCloseExpanded}
                 aria-label={t.actions.close}
-                className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 rounded-xl text-[#C8D4DF] hover:bg-white/[0.08] hover:text-white flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
+                className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 rounded-xl text-[#CBD5E1] hover:bg-white/[0.08] hover:text-white flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
               >
                 <X strokeWidth={1.75} className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="mt-1 text-sm text-[#B9C7D4] text-start">{t.qrModal.subtitle}</p>
+            <p className="mt-1 text-sm text-[#B6C7D8] text-start">{t.qrModal.subtitle}</p>
 
-            <div className="mt-4 sm:mt-5 mx-auto w-full max-w-[268px] sm:max-w-[292px] rounded-2xl bg-transparent border border-[#45C4DC]/45 p-3.5 sm:p-4">
+            <div className="mt-4 sm:mt-5 mx-auto w-full max-w-[268px] sm:max-w-[292px] rounded-2xl bg-[#081322] border border-[#79C8E8]/55 p-3.5 shadow-[0_14px_34px_-16px_rgba(121,200,232,0.35)]">
               <div className="w-full aspect-square">
                 <div className="qr-svg-container w-full h-full">
                   <svg
@@ -261,27 +240,27 @@ export function QrCodePanel({
                     xmlns="http://www.w3.org/2000/svg"
                     shapeRendering="crispEdges"
                   >
-                    <path d={qrMatrix.pathData} fill="#45C4DC" />
+                    <path d={qrMatrix.pathData} fill="#79C8E8" />
                   </svg>
                 </div>
               </div>
             </div>
 
             <p
-              className={`mt-3 text-[#96AAB9] select-none ${
-                t.dir === 'rtl'
-                  ? 'text-[11px] sm:text-xs font-medium'
-                  : 'text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em]'
+              className={`mt-3 text-[#9EB2C6] select-none ${
+                isRtl
+                  ? 'text-xs font-medium'
+                  : 'text-[10.5px] font-medium uppercase tracking-[0.2em]'
               }`}
             >
               {t.sections.qrScanCaption}
             </p>
 
             <div className="mt-3">
-              <p dir="ltr" className="ltr-isolate font-mono text-xs font-medium text-[#66D1E6] break-all">
+              <p dir="ltr" className="ltr-isolate font-mono text-xs font-medium text-[#79C8E8] break-all">
                 {ISONIL_CONTACT.cardCanonicalUrl}
               </p>
-              <p className="mt-1.5 text-xs text-[#8B9EAD]">{t.qrModal.scanHint}</p>
+              <p className="mt-1.5 text-xs text-[#94A8BC]">{t.qrModal.scanHint}</p>
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-2.5">
@@ -289,15 +268,15 @@ export function QrCodePanel({
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={isDownloading}
-                className="isonil-btn-primary min-h-[46px] px-3 py-2 rounded-xl border border-[#7ADAE9]/35 hover:border-[#7ADAE9]/60 bg-gradient-to-b from-[#45C4DC]/[0.20] via-white/[0.08] to-[#45C4DC]/[0.06] hover:from-[#45C4DC]/[0.28] hover:via-white/[0.12] hover:to-[#45C4DC]/[0.10] backdrop-blur-md text-[#F8FAFC] text-xs sm:text-sm font-semibold shadow-[0_8px_22px_-10px_rgba(69,196,220,0.4),inset_0_1px_0_rgba(255,255,255,0.26)] inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
+                className="isonil-btn-primary min-h-[46px] px-3 py-2 rounded-xl border border-[#79C8E8]/55 hover:border-[#9DD8F0] bg-[#79C8E8]/18 hover:bg-[#79C8E8]/26 text-[#F8FAFC] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
               >
-                <Download strokeWidth={1.75} className="isonil-btn-icon w-4 h-4 text-[#7ADAE9] shrink-0" />
+                <Download strokeWidth={1.75} className="isonil-btn-icon w-4 h-4 text-[#79C8E8] shrink-0" />
                 <span>{t.actions.downloadQr}</span>
               </button>
               <button
                 type="button"
-                onClick={() => setIsExpanded(false)}
-                className="isonil-btn isonil-glass-tile min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45C4DC] cursor-pointer"
+                onClick={handleCloseExpanded}
+                className="isonil-btn isonil-glass-tile min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
               >
                 {t.actions.close}
               </button>
