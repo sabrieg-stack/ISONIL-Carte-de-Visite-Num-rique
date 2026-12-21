@@ -92,7 +92,7 @@ export function QuickInquiryModal({
               aria-hidden="true"
               className="isonil-icon-box w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
             >
-              <Briefcase className="w-5 h-5" strokeWidth={1.75} />
+              <Briefcase className="w-5 h-5 text-[#F59E0B]" strokeWidth={1.75} />
             </div>
             <div className="min-w-0">
               <h3 id="isonil-inquiry-title" className="text-lg font-semibold text-[#F8FAFC] leading-snug">
