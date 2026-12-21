@@ -223,9 +223,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
     dir: 'ltr',
     langName: 'Français',
     switcherLabel: 'FR',
-    metaTitle: 'ISONIL — Direction Générale | Carte de Visite Numérique',
+    metaTitle: 'ISONIL — Carte de Visite Numérique Officielle',
     metaDescription:
-      "Carte de visite numérique officielle d’ISONIL — Solutions d'Isolation Thermique Industrielle au Maroc, Direction Générale à El Jadida.",
+      "Carte de visite numérique officielle d’ISONIL — Solutions d'Isolation Thermique Industrielle à El Jadida, Maroc.",
     cardKicker: 'Carte de Visite Numérique Officielle',
     displayName: 'Direction Générale',
     businessActivity: "Solutions d'Isolation Thermique Industrielle",
@@ -305,8 +305,8 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       address: 'Adresse',
     },
     share: {
-      title: 'ISONIL — Direction Générale',
-      text: "Carte de visite numérique officielle d’ISONIL — Solutions d'Isolation Thermique Industrielle au Maroc.",
+      title: 'ISONIL — Carte de Visite Numérique',
+      text: "ISONIL — Solutions d'Isolation Thermique Industrielle.",
     },
     prefill: {
       whatsappMessage:
@@ -449,9 +449,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
     dir: 'ltr',
     langName: 'English',
     switcherLabel: 'EN',
-    metaTitle: 'ISONIL — General Management | Digital Business Card',
+    metaTitle: 'ISONIL — Official Digital Business Card',
     metaDescription:
-      'Official digital business card of ISONIL — Industrial Thermal Insulation Solutions in Morocco, General Management in El Jadida.',
+      'Official digital business card of ISONIL — Industrial Thermal Insulation Solutions in El Jadida, Morocco.',
     cardKicker: 'Official Digital Business Card',
     displayName: 'General Management',
     businessActivity: 'Industrial Thermal Insulation Solutions',
@@ -531,8 +531,8 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       address: 'Address',
     },
     share: {
-      title: 'ISONIL — General Management',
-      text: 'Official digital business card of ISONIL — Industrial Thermal Insulation Solutions in Morocco.',
+      title: 'ISONIL — Official Digital Business Card',
+      text: 'ISONIL — Industrial Thermal Insulation Solutions.',
     },
     prefill: {
       whatsappMessage:
@@ -675,9 +675,9 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
     dir: 'rtl',
     langName: 'العربية',
     switcherLabel: 'العربية',
-    metaTitle: 'ISONIL — الإدارة العامة | بطاقة التعريف الرقمية',
+    metaTitle: 'ISONIL — بطاقة التواصل الرقمية الرسمية',
     metaDescription:
-      'بطاقة التعريف الرقمية الرسمية لشركة ISONIL — حلول العزل الحراري الصناعي في المغرب، الإدارة العامة في الجديدة.',
+      'بطاقة التواصل الرقمية الرسمية لشركة ISONIL — حلول العزل الحراري الصناعي، الجديدة، المغرب.',
     cardKicker: 'بطاقة التعريف الرقمية الرسمية',
     displayName: 'الإدارة العامة',
     businessActivity: 'حلول العزل الحراري الصناعي',
@@ -757,8 +757,8 @@ export const CARD_TRANSLATIONS: Record<CardLanguage, CardTranslation> = {
       address: 'العنوان',
     },
     share: {
-      title: 'ISONIL — الإدارة العامة',
-      text: 'بطاقة التعريف الرقمية الرسمية لشركة ISONIL — حلول العزل الحراري الصناعي في المغرب.',
+      title: 'ISONIL — بطاقة التواصل الرقمية',
+      text: 'ISONIL — حلول العزل الحراري الصناعي.',
     },
     prefill: {
       whatsappMessage: 'السلام عليكم ورحمة الله، أتواصل معكم في شركة ISONIL عبر بطاقتكم الرقمية الرسمية.',

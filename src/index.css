@@ -7,8 +7,8 @@
 
   --color-isonil-navy: #0B192C;
   --color-isonil-navy-deep: #081322;
-  --color-isonil-surface: #0F2138;
-  --color-isonil-surface-elevated: #142B47;
+  --color-isonil-surface: #10223A;
+  --color-isonil-surface-elevated: #152D4B;
   --color-isonil-gold: #DFC57B;
   --color-isonil-gold-soft: #E9D59B;
   --color-isonil-red: #E50914;
@@ -21,8 +21,12 @@
 html,
 body {
   background-color: #0B192C;
+  color: #F8FAFC;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
 }
 
@@ -33,22 +37,22 @@ button {
 }
 
 ::selection {
-  background-color: rgba(121, 200, 232, 0.28);
+  background-color: rgba(121, 200, 232, 0.26);
   color: #F8FAFC;
 }
 
 /* Portrait & landscape safe-area container padding for iPhone notch / Dynamic Island / Android gesture bar */
 .safe-area-main {
-  padding-top: max(0.875rem, env(safe-area-inset-top));
-  padding-bottom: max(1.5rem, calc(1.25rem + env(safe-area-inset-bottom)));
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1.75rem, calc(1.35rem + env(safe-area-inset-bottom)));
   padding-left: max(0.875rem, env(safe-area-inset-left));
   padding-right: max(0.875rem, env(safe-area-inset-right));
 }
 
 @media (min-width: 640px) {
   .safe-area-main {
-    padding-top: max(2.25rem, env(safe-area-inset-top));
-    padding-bottom: max(2rem, calc(1.5rem + env(safe-area-inset-bottom)));
+    padding-top: max(2rem, env(safe-area-inset-top));
+    padding-bottom: max(2.25rem, calc(1.5rem + env(safe-area-inset-bottom)));
     padding-left: max(1.5rem, env(safe-area-inset-left));
     padding-right: max(1.5rem, env(safe-area-inset-right));
   }
@@ -56,14 +60,13 @@ button {
 
 @media (min-width: 1024px) {
   .safe-area-main {
-    padding-top: 3rem;
+    padding-top: 2.75rem;
     padding-bottom: 3rem;
     padding-left: 2rem;
     padding-right: 2rem;
   }
 }
 
-/* Preserve full vertical reading area on short landscape mobile screens */
 @media (max-height: 480px) and (orientation: landscape) {
   .safe-area-main {
     padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
@@ -85,206 +88,151 @@ button {
   shape-rendering: crispEdges;
 }
 
-/* Balanced headlines */
 .text-balance {
   text-wrap: balance;
 }
 
 /* ==========================================================================
-   ISONIL Architectural Executive Navy Surface System
-   Ultra-clean matte-satin depth on #0B192C with restrained hairline borders.
+   ISONIL Calm Executive Navy Surface System
+   Soft matte depth on #0B192C engineered for extended eye comfort, low glare,
+   gentle surface contrast (<=10% lightness step), and single-elevation poise.
    ========================================================================== */
 .isonil-glass-shell {
   background: linear-gradient(
     180deg,
-    rgba(16, 35, 60, 0.94) 0%,
-    rgba(12, 27, 47, 0.96) 100%
+    rgba(16, 34, 58, 0.94) 0%,
+    rgba(12, 26, 46, 0.97) 100%
   );
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  backdrop-filter: blur(18px) saturate(120%);
-  border-color: rgba(148, 176, 204, 0.14);
+  border-color: rgba(154, 182, 210, 0.13);
   box-shadow:
-    0 20px 50px -26px rgba(2, 7, 16, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 22px 48px -28px rgba(2, 7, 16, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
 }
 
 .isonil-glass-header {
   background: linear-gradient(
     180deg,
-    rgba(9, 21, 38, 0.72) 0%,
-    rgba(13, 29, 51, 0.42) 100%
+    rgba(10, 22, 39, 0.65) 0%,
+    rgba(15, 32, 54, 0.25) 100%
   );
 }
 
 .isonil-glass-logo {
   background: linear-gradient(
     145deg,
-    rgba(22, 45, 74, 0.88) 0%,
-    rgba(10, 22, 40, 0.96) 100%
+    rgba(22, 45, 74, 0.9) 0%,
+    rgba(10, 22, 39, 0.96) 100%
   );
   box-shadow:
-    0 12px 26px -14px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 10px 24px -14px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .isonil-glass-switcher {
-  background: rgba(12, 27, 47, 0.92);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-color: rgba(148, 176, 204, 0.18);
-  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.7);
+  background: rgba(13, 28, 49, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-color: rgba(154, 182, 210, 0.15);
+  box-shadow: 0 6px 18px -12px rgba(2, 6, 14, 0.65);
 }
 
+/* Calm velvet-matte action tile — zero harsh double borders or visual glare */
 .isonil-glass-tile {
-  background: linear-gradient(
-    180deg,
-    rgba(21, 43, 72, 0.72) 0%,
-    rgba(15, 33, 56, 0.82) 100%
-  );
-  border-color: rgba(148, 176, 204, 0.15);
-  box-shadow:
-    0 4px 14px -10px rgba(2, 6, 14, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: rgba(20, 41, 68, 0.66);
+  border-color: rgba(154, 182, 210, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .isonil-glass-tile:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(27, 54, 88, 0.88) 0%,
-    rgba(19, 41, 69, 0.92) 100%
-  );
-  border-color: rgba(121, 200, 232, 0.42);
+  background: rgba(25, 50, 82, 0.86);
+  border-color: rgba(121, 200, 232, 0.34);
 }
 
 .isonil-glass-tile:active {
-  background: rgba(24, 49, 80, 0.96);
-  border-color: rgba(121, 200, 232, 0.62);
+  background: rgba(22, 46, 75, 0.95);
+  border-color: rgba(121, 200, 232, 0.5);
 }
 
-/* Primary executive action card (Quote Request — refined brushed-gold elegance) */
+/* Primary executive action card (Quote Request — warm, restrained brushed-gold poise) */
 .isonil-gold-cta {
   background: linear-gradient(
     168deg,
-    rgba(223, 197, 123, 0.16) 0%,
-    rgba(22, 44, 73, 0.92) 52%,
-    rgba(15, 33, 56, 0.96) 100%
+    rgba(223, 197, 123, 0.14) 0%,
+    rgba(22, 43, 71, 0.9) 56%,
+    rgba(16, 33, 56, 0.94) 100%
   );
-  border-color: rgba(223, 197, 123, 0.44);
+  border-color: rgba(223, 197, 123, 0.38);
   box-shadow:
-    0 12px 28px -18px rgba(223, 197, 123, 0.28),
-    inset 0 1px 0 rgba(255, 246, 214, 0.20);
+    0 10px 24px -18px rgba(223, 197, 123, 0.24),
+    inset 0 1px 0 rgba(255, 246, 218, 0.16);
 }
 
 .isonil-gold-cta:hover {
   background: linear-gradient(
     168deg,
-    rgba(223, 197, 123, 0.24) 0%,
-    rgba(28, 55, 89, 0.95) 52%,
-    rgba(19, 40, 66, 0.98) 100%
+    rgba(223, 197, 123, 0.21) 0%,
+    rgba(27, 52, 84, 0.94) 56%,
+    rgba(19, 39, 65, 0.96) 100%
   );
-  border-color: rgba(233, 213, 155, 0.72);
+  border-color: rgba(233, 213, 155, 0.64);
 }
 
-/* Tapered brushed-gold architectural divider rules flanking centered headings */
+/* Tapered brushed-gold architectural divider rules flanking calm section headings */
 .isonil-gold-rule-start {
-  background: linear-gradient(90deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.45) 100%);
+  background: linear-gradient(90deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
 }
 
 [dir="rtl"] .isonil-gold-rule-start {
-  background: linear-gradient(270deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.45) 100%);
+  background: linear-gradient(270deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
 }
 
 .isonil-gold-rule-end {
-  background: linear-gradient(270deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.45) 100%);
+  background: linear-gradient(270deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
 }
 
 [dir="rtl"] .isonil-gold-rule-end {
-  background: linear-gradient(90deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.45) 100%);
-}
-
-.isonil-glass-veil {
-  background: rgba(14, 31, 53, 0.64);
-  border-color: rgba(148, 176, 204, 0.14);
-}
-
-.isonil-glass-veil:hover {
-  background: rgba(20, 43, 72, 0.82);
-  border-color: rgba(121, 200, 232, 0.40);
-}
-
-.isonil-glass-medallion {
-  background: rgba(16, 35, 60, 0.86);
-  border-color: rgba(148, 176, 204, 0.20);
-  box-shadow: 0 8px 18px -12px rgba(2, 6, 14, 0.78);
-}
-
-.isonil-glass-medallion:hover {
-  border-color: rgba(255, 255, 255, 0.35);
+  background: linear-gradient(90deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
 }
 
 .isonil-glass-well {
-  background: rgba(8, 19, 34, 0.72);
-  border-color: rgba(148, 176, 204, 0.14);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+  background: rgba(8, 19, 34, 0.66);
+  border-color: rgba(154, 182, 210, 0.12);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
 }
 
 .isonil-glass-sheet {
   background: linear-gradient(
     180deg,
-    rgba(16, 35, 60, 0.97) 0%,
+    rgba(16, 35, 60, 0.98) 0%,
     rgba(11, 25, 44, 0.99) 100%
   );
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  border-color: rgba(148, 176, 204, 0.20);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  border-color: rgba(154, 182, 210, 0.18);
   box-shadow:
-    0 28px 72px -18px rgba(1, 5, 12, 0.94),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    0 28px 68px -18px rgba(1, 5, 12, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .isonil-glass-toast {
-  background: rgba(14, 31, 53, 0.96);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.88);
+  background: rgba(13, 30, 52, 0.96);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.85);
 }
 
 /* ==========================================================================
-   ISONIL Institutional Motion System
-   Pure CSS, compositor-only (transform & opacity), zero infinite loops.
-   Tuned separately for mobile touch vs. desktop pointer devices.
+   ISONIL Instant-Availability Motion System
+   Pure CSS, compositor-only (transform & opacity), zero arrival delay.
+   Every brand element and control is visible immediately and settles smoothly.
    ========================================================================== */
 :root {
-  --isonil-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --isonil-ease-approach: cubic-bezier(0.16, 1, 0.3, 1);
-  --isonil-ease-luxury: cubic-bezier(0.22, 0.85, 0.32, 1);
+  --isonil-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --isonil-ease-tactile: cubic-bezier(0.2, 0, 0, 1);
-  --isonil-rise-y: 6px;
-  --isonil-dur-enter: 260ms;
-  --isonil-dur-bg: 900ms;
-  --isonil-dur-lang: 165ms;
-  --isonil-stagger: 22ms;
-  --isonil-mark-shift: 30px;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --isonil-rise-y: 8px;
-    --isonil-dur-enter: 320ms;
-    --isonil-dur-bg: 1100ms;
-    --isonil-dur-lang: 185ms;
-    --isonil-stagger: 28ms;
-    --isonil-mark-shift: 38px;
-  }
-}
-
-@keyframes isonil-bg-settle {
-  0% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 1;
-  }
+  --isonil-rise-y: 5px;
+  --isonil-dur-enter: 220ms;
+  --isonil-dur-lang: 160ms;
+  --isonil-stagger: 16ms;
 }
 
 @keyframes isonil-fade-in {
@@ -307,87 +255,10 @@ button {
   }
 }
 
-@keyframes isonil-intro-frame-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes isonil-intro-mark-ltr {
-  0% {
-    opacity: 0;
-    transform: translate3d(calc(var(--isonil-mark-shift) * -1), 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes isonil-intro-mark-rtl {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--isonil-mark-shift), 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes isonil-intro-brand-ltr {
-  0% {
-    opacity: 0;
-    transform: translate3d(-4px, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes isonil-intro-brand-rtl {
-  0% {
-    opacity: 0;
-    transform: translate3d(4px, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes isonil-intro-slogan-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 3px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes isonil-accent-draw {
-  0% {
-    opacity: 0.35;
-    transform: scaleX(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
 @keyframes isonil-lang-settle-a {
   0% {
-    opacity: 0.35;
-    transform: translate3d(0, 3px, 0);
+    opacity: 0.45;
+    transform: translate3d(0, 2px, 0);
   }
   100% {
     opacity: 1;
@@ -397,8 +268,8 @@ button {
 
 @keyframes isonil-lang-settle-b {
   0% {
-    opacity: 0.35;
-    transform: translate3d(0, 3px, 0);
+    opacity: 0.45;
+    transform: translate3d(0, 2px, 0);
   }
   100% {
     opacity: 1;
@@ -409,7 +280,7 @@ button {
 @keyframes isonil-sheet-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0);
+    transform: translate3d(0, 20px, 0);
   }
   100% {
     opacity: 1;
@@ -420,7 +291,7 @@ button {
 @keyframes isonil-dialog-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.975);
+    transform: translate3d(0, 8px, 0) scale(0.98);
   }
   100% {
     opacity: 1;
@@ -431,7 +302,7 @@ button {
 @keyframes isonil-toast-in {
   0% {
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.98);
+    transform: translate3d(0, 8px, 0) scale(0.985);
   }
   100% {
     opacity: 1;
@@ -442,7 +313,7 @@ button {
 @keyframes isonil-check-pop {
   0% {
     opacity: 0;
-    transform: scale(0.75);
+    transform: scale(0.78);
   }
   100% {
     opacity: 1;
@@ -450,25 +321,8 @@ button {
   }
 }
 
-@keyframes isonil-popover-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -6px, 0) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-/* One-shot subtle atmospheric navy glow settle — rests at 0% GPU/battery after load */
-.isonil-bg-atmosphere {
-  animation: isonil-bg-settle var(--isonil-dur-bg) var(--isonil-ease-out) 1 both;
-}
-
-/* Choreographed entrance utilities */
 .isonil-fade {
-  animation: isonil-fade-in 320ms var(--isonil-ease-out) backwards;
+  animation: isonil-fade-in 240ms var(--isonil-ease-out) backwards;
 }
 
 .isonil-enter {
@@ -499,78 +353,6 @@ button {
   animation-delay: calc(var(--isonil-stagger) * 6);
 }
 
-.isonil-delay-7 {
-  animation-delay: calc(var(--isonil-stagger) * 7);
-}
-
-.isonil-delay-8 {
-  animation-delay: calc(var(--isonil-stagger) * 8);
-}
-
-.isonil-delay-9 {
-  animation-delay: calc(var(--isonil-stagger) * 9);
-}
-
-.isonil-delay-10 {
-  animation-delay: calc(var(--isonil-stagger) * 10);
-}
-
-.isonil-delay-11 {
-  animation-delay: calc(var(--isonil-stagger) * 11);
-}
-
-.isonil-delay-12 {
-  animation-delay: calc(var(--isonil-stagger) * 12);
-}
-
-/* Quiet Luxury 3.6s one-shot header choreography */
-.isonil-intro-frame {
-  animation: isonil-intro-frame-in 820ms var(--isonil-ease-luxury) 80ms backwards;
-}
-
-.isonil-intro-mark {
-  animation: isonil-intro-mark-ltr 1050ms var(--isonil-ease-luxury) 680ms backwards;
-}
-
-[data-intro-dir="rtl"] .isonil-intro-mark {
-  animation-name: isonil-intro-mark-rtl;
-}
-
-.isonil-intro-brand {
-  animation: isonil-intro-brand-ltr 850ms var(--isonil-ease-luxury) 1550ms backwards;
-}
-
-[data-intro-dir="rtl"] .isonil-intro-brand {
-  animation-name: isonil-intro-brand-rtl;
-}
-
-.isonil-intro-slogan {
-  animation: isonil-intro-slogan-in 980ms var(--isonil-ease-luxury) 2180ms backwards;
-}
-
-.isonil-intro-role {
-  animation: isonil-intro-slogan-in 780ms var(--isonil-ease-luxury) 2820ms backwards;
-}
-
-.isonil-intro-settled .isonil-intro-frame,
-.isonil-intro-settled .isonil-intro-mark,
-.isonil-intro-settled .isonil-intro-brand,
-.isonil-intro-settled .isonil-intro-slogan,
-.isonil-intro-settled .isonil-intro-role,
-.isonil-intro-settled .isonil-accent-line {
-  animation: none;
-}
-
-/* Quiet top brand stripe reveal respecting LTR/RTL reading direction */
-.isonil-accent-line {
-  transform-origin: left center;
-  animation: isonil-accent-draw 700ms var(--isonil-ease-luxury) 2900ms backwards;
-}
-
-[dir="rtl"] .isonil-accent-line {
-  transform-origin: right center;
-}
-
 /* Smooth non-remounting language switch cross-settle */
 .isonil-lang-a {
   animation: isonil-lang-settle-a var(--isonil-dur-lang) var(--isonil-ease-out) backwards;
@@ -582,11 +364,11 @@ button {
 
 /* Modal, bottom-sheet, toast, and confirmation icon entrances */
 .isonil-backdrop-enter {
-  animation: isonil-fade-in 190ms ease-out backwards;
+  animation: isonil-fade-in 180ms ease-out backwards;
 }
 
 .isonil-sheet-enter {
-  animation: isonil-sheet-in 260ms var(--isonil-ease-out) backwards;
+  animation: isonil-sheet-in 240ms var(--isonil-ease-out) backwards;
   transition: transform 200ms var(--isonil-ease-out);
 }
 
@@ -598,56 +380,47 @@ button {
 
 @media (min-width: 640px) {
   .isonil-sheet-enter {
-    animation: isonil-dialog-in 240ms var(--isonil-ease-out) backwards;
+    animation: isonil-dialog-in 220ms var(--isonil-ease-out) backwards;
   }
 }
 
-.isonil-dialog-enter {
-  animation: isonil-dialog-in 240ms var(--isonil-ease-out) backwards;
-}
-
 .isonil-toast-enter {
-  animation: isonil-toast-in 220ms var(--isonil-ease-out) backwards;
+  animation: isonil-toast-in 200ms var(--isonil-ease-out) backwards;
 }
 
 .isonil-check-pop {
-  animation: isonil-check-pop 190ms var(--isonil-ease-out) backwards;
+  animation: isonil-check-pop 180ms var(--isonil-ease-out) backwards;
 }
 
-.isonil-popover-enter {
-  animation: isonil-popover-in 190ms var(--isonil-ease-out) backwards;
-}
-
-/* Tactile button & control interactions — touch-first active response, desktop hover lift */
+/* Tactile button & control interactions — <=200ms smooth settling */
 .isonil-btn,
 .isonil-btn-primary,
 .isonil-icon-btn,
 .isonil-qr-frame {
   transition:
-    transform 180ms var(--isonil-ease-out),
-    background 220ms ease,
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 180ms ease,
-    box-shadow 220ms ease;
+    transform 170ms var(--isonil-ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 160ms ease,
+    box-shadow 190ms ease;
 }
 
 .isonil-btn-icon {
-  transition: transform 180ms var(--isonil-ease-out), color 180ms ease;
+  transition: transform 170ms var(--isonil-ease-out), background-color 180ms ease, color 160ms ease;
 }
 
 .isonil-btn:active {
   transform: scale(0.982);
-  transition-duration: 95ms;
+  transition-duration: 90ms;
 }
 
 .isonil-btn-primary:active {
-  transform: scale(0.988);
-  transition-duration: 95ms;
+  transform: scale(0.986);
+  transition-duration: 90ms;
 }
 
 .isonil-icon-btn:active {
-  transform: scale(0.93);
+  transform: scale(0.94);
   transition-duration: 90ms;
 }
 
@@ -659,39 +432,39 @@ button {
 @media (hover: hover) and (pointer: fine) {
   .isonil-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 24px -14px rgba(4, 12, 24, 0.8);
+    box-shadow: 0 10px 22px -14px rgba(2, 9, 20, 0.78);
   }
 
   .isonil-btn:hover .isonil-btn-icon {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 
   .isonil-btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 14px 30px -14px rgba(121, 200, 232, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 26px -14px rgba(121, 200, 232, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .isonil-btn-primary:hover .isonil-btn-icon {
-    transform: scale(1.05);
-  }
-
-  .isonil-icon-btn:hover {
     transform: scale(1.04);
   }
 
+  .isonil-icon-btn:hover {
+    transform: scale(1.03);
+  }
+
   .isonil-qr-frame:hover {
-    transform: translateY(-2px) scale(1.012);
-    box-shadow: 0 16px 32px -14px rgba(4, 12, 24, 0.65);
+    transform: translateY(-1.5px) scale(1.01);
+    box-shadow: 0 16px 32px -16px rgba(121, 200, 232, 0.32);
   }
 }
 
 .isonil-tab-btn {
   transition:
-    background-color 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    box-shadow 200ms ease,
-    transform 120ms var(--isonil-ease-tactile);
+    background-color 170ms ease,
+    border-color 170ms ease,
+    color 160ms ease,
+    box-shadow 170ms ease,
+    transform 110ms var(--isonil-ease-tactile);
 }
 
 .isonil-tab-btn:active {
@@ -711,23 +484,14 @@ button {
     transition-duration: 0.01ms !important;
   }
 
-  .isonil-bg-atmosphere,
   .isonil-fade,
   .isonil-enter,
-  .isonil-intro-frame,
-  .isonil-intro-mark,
-  .isonil-intro-brand,
-  .isonil-intro-slogan,
-  .isonil-intro-role,
-  .isonil-accent-line,
   .isonil-lang-a,
   .isonil-lang-b,
   .isonil-backdrop-enter,
   .isonil-sheet-enter,
-  .isonil-dialog-enter,
   .isonil-toast-enter,
-  .isonil-check-pop,
-  .isonil-popover-enter {
+  .isonil-check-pop {
     animation: none !important;
   }
 
@@ -762,23 +526,14 @@ button {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .isonil-intro-frame,
-  .isonil-intro-mark,
-  .isonil-intro-brand,
-  .isonil-intro-slogan,
-  .isonil-intro-role,
-  .isonil-accent-line {
-    opacity: 1 !important;
-    transform: none !important;
-  }
   .isonil-glass-shell,
   .isonil-glass-header,
   .isonil-glass-sheet {
-    background: #0F2138 !important;
+    background: #10223A !important;
   }
   .isonil-glass-tile,
   .isonil-glass-well {
-    background: #142B47 !important;
+    background: #152D4B !important;
   }
   .no-print {
     display: none !important;

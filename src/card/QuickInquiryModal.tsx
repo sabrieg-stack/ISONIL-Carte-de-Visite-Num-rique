@@ -227,8 +227,8 @@ export function QuickInquiryModal({
             >
               {messageCopied ? (
                 <>
-                  <Check className="isonil-check-pop w-4 h-4 text-[#9DD8F0] shrink-0" strokeWidth={1.85} />
-                  <span className="text-[#9DD8F0] truncate">{t.actions.copied}</span>
+                  <Check className="isonil-check-pop w-4 h-4 text-[#34D399] shrink-0" strokeWidth={1.9} />
+                  <span className="text-[#34D399] truncate">{t.actions.copied}</span>
                 </>
               ) : (
                 <>

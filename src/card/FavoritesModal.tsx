@@ -200,8 +200,8 @@ export function FavoritesModal({
           >
             {urlCopied ? (
               <>
-                <Check className="isonil-check-pop w-4 h-4 text-[#9DD8F0]" strokeWidth={1.85} />
-                <span className="text-[#9DD8F0]">{t.actions.copied}</span>
+                <Check className="isonil-check-pop w-4 h-4 text-[#34D399]" strokeWidth={1.9} />
+                <span className="text-[#34D399]">{t.actions.copied}</span>
               </>
             ) : (
               <>

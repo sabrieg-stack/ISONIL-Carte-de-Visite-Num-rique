@@ -60,12 +60,12 @@ export function QrCodePanel({
         className="isonil-glass-shell relative overflow-hidden flex flex-col rounded-2xl border p-5 sm:p-6 min-w-0"
       >
         <div className="relative z-10 flex flex-col items-center text-center">
-          {/* Clean Gold Section Header */}
-          <div className={`w-full flex items-center gap-3 mb-2.5 ${langAnimClass}`}>
+          {/* Calm Gold Section Header */}
+          <div className={`w-full flex items-center gap-3.5 mb-2.5 ${langAnimClass}`}>
             <span aria-hidden="true" className="isonil-gold-rule-start h-px flex-1" />
             <p
               className={`text-[#DFC57B] font-semibold shrink-0 ${
-                isRtl ? 'text-xs' : 'text-[10.5px] uppercase tracking-[0.16em]'
+                isRtl ? 'text-[12.5px] sm:text-[13px]' : 'text-[12px] sm:text-[12.5px] tracking-[0.03em]'
               }`}
             >
               {t.sections.groupDigitalCard}
@@ -75,21 +75,21 @@ export function QrCodePanel({
 
           <h2
             id="isonil-qr-heading"
-            className={`text-base font-semibold text-[#F8FAFC] tracking-tight ${langAnimClass}`}
+            className={`text-[15.5px] font-semibold text-[#F8FAFC] tracking-tight ${langAnimClass}`}
           >
             {t.sections.qrTitle}
           </h2>
-          <p className={`mt-1 text-xs text-[#9EB2C6] leading-relaxed max-w-[250px] ${langAnimClass}`}>
+          <p className={`mt-1 text-xs text-[#9EB2C6] leading-relaxed max-w-[260px] ${langAnimClass}`}>
             {t.sections.qrSubtitle}
           </p>
 
-          {/* Scannable Permanent QR Code in matching cyan #79C8E8 on deep #081322 */}
+          {/* High-contrast Scannable Permanent QR Code (#8AD4F2 on #07111F — 11.5:1 contrast ratio) */}
           <button
             type="button"
             onClick={() => setIsExpanded(true)}
             aria-haspopup="dialog"
             aria-label={`${t.actions.enlargeQr} — ${t.aria.qrCodeImage}`}
-            className="isonil-qr-frame group relative mt-5 w-full max-w-[210px] sm:max-w-[220px] rounded-2xl bg-[#081322] border border-[#79C8E8]/45 hover:border-[#79C8E8]/85 p-3 shadow-[0_14px_30px_-18px_rgba(121,200,232,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#79C8E8] cursor-pointer"
+            className="isonil-qr-frame group relative mt-5 w-full max-w-[208px] sm:max-w-[218px] rounded-2xl bg-[#07111F] border border-[#79C8E8]/38 hover:border-[#8AD4F2]/75 p-3 shadow-[0_14px_28px_-18px_rgba(121,200,232,0.28)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#79C8E8] cursor-pointer"
           >
             <div className="w-full aspect-square">
               <div className="qr-svg-container w-full h-full">
@@ -101,7 +101,7 @@ export function QrCodePanel({
                 >
                   <path
                     d={qrMatrix.pathData}
-                    className="fill-[#79C8E8] group-hover:fill-[#9DD8F0] transition-colors duration-200"
+                    className="fill-[#8AD4F2] group-hover:fill-[#A7E0F7] transition-colors duration-200"
                   />
                 </svg>
               </div>
@@ -110,10 +110,8 @@ export function QrCodePanel({
           </button>
 
           <p
-            className={`mt-3 text-[#9EB2C6] select-none ${
-              isRtl
-                ? 'text-xs font-medium'
-                : 'text-[10.5px] font-medium uppercase tracking-[0.2em]'
+            className={`mt-3 text-xs font-medium text-[#9EB2C6] select-none ${
+              isRtl ? '' : 'tracking-[0.02em]'
             } ${langAnimClass}`.trim()}
           >
             {t.sections.qrScanCaption}
@@ -153,12 +151,12 @@ export function QrCodePanel({
             >
               {urlCopied ? (
                 <>
-                  <Check strokeWidth={1.9} className="isonil-check-pop w-4 h-4 text-[#25D366] shrink-0" />
-                  <span className="text-[#25D366] truncate">{t.actions.copied}</span>
+                  <Check strokeWidth={1.9} className="isonil-check-pop w-4 h-4 text-[#34D399] shrink-0" />
+                  <span className="text-[#34D399] truncate">{t.actions.copied}</span>
                 </>
               ) : (
                 <>
-                  <Copy strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#38BDF8] group-hover:text-[#79C8E8] shrink-0" />
+                  <Copy strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#79C8E8] group-hover:text-[#9DD8F0] shrink-0" />
                   <span className="truncate">{t.actions.copyLink}</span>
                 </>
               )}
@@ -171,7 +169,7 @@ export function QrCodePanel({
               aria-label={t.actions.downloadQr}
               className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
             >
-              <Download strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#2DD4BF] group-hover:text-[#5EEAD4] shrink-0" />
+              <Download strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#5EEAD4] group-hover:text-[#99F6E4] shrink-0" />
               <span className="truncate">{t.actions.downloadQr}</span>
             </button>
           </div>
@@ -230,7 +228,7 @@ export function QrCodePanel({
 
             <p className="mt-1 text-sm text-[#B6C7D8] text-start">{t.qrModal.subtitle}</p>
 
-            <div className="mt-4 sm:mt-5 mx-auto w-full max-w-[268px] sm:max-w-[292px] rounded-2xl bg-[#081322] border border-[#79C8E8]/55 p-3.5 shadow-[0_14px_34px_-16px_rgba(121,200,232,0.35)]">
+            <div className="mt-4 sm:mt-5 mx-auto w-full max-w-[268px] sm:max-w-[292px] rounded-2xl bg-[#07111F] border border-[#79C8E8]/48 p-3.5 shadow-[0_14px_34px_-16px_rgba(121,200,232,0.3)]">
               <div className="w-full aspect-square">
                 <div className="qr-svg-container w-full h-full">
                   <svg
@@ -240,17 +238,15 @@ export function QrCodePanel({
                     xmlns="http://www.w3.org/2000/svg"
                     shapeRendering="crispEdges"
                   >
-                    <path d={qrMatrix.pathData} fill="#79C8E8" />
+                    <path d={qrMatrix.pathData} fill="#8AD4F2" />
                   </svg>
                 </div>
               </div>
             </div>
 
             <p
-              className={`mt-3 text-[#9EB2C6] select-none ${
-                isRtl
-                  ? 'text-xs font-medium'
-                  : 'text-[10.5px] font-medium uppercase tracking-[0.2em]'
+              className={`mt-3 text-xs font-medium text-[#9EB2C6] select-none ${
+                isRtl ? '' : 'tracking-[0.02em]'
               }`}
             >
               {t.sections.qrScanCaption}

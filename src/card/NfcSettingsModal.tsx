@@ -184,8 +184,8 @@ export function NfcSettingsModal({
             >
               {urlCopied ? (
                 <>
-                  <Check className="isonil-check-pop w-4 h-4 text-[#9DD8F0] shrink-0" strokeWidth={1.85} />
-                  <span>{t.actions.copied}</span>
+                  <Check className="isonil-check-pop w-4 h-4 text-[#34D399] shrink-0" strokeWidth={1.9} />
+                  <span className="text-[#34D399]">{t.actions.copied}</span>
                 </>
               ) : (
                 <>
@@ -258,7 +258,7 @@ export function NfcSettingsModal({
           </p>
 
           <div className="mt-4 flex flex-col sm:flex-row items-center gap-4">
-            <div className="w-28 h-28 bg-[#081322] rounded-xl border border-[#79C8E8]/45 p-2 shrink-0">
+            <div className="w-28 h-28 bg-[#07111F] rounded-xl border border-[#79C8E8]/40 p-2 shrink-0">
               <div className="qr-svg-container w-full h-full">
                 <svg
                   role="img"
@@ -267,7 +267,7 @@ export function NfcSettingsModal({
                   xmlns="http://www.w3.org/2000/svg"
                   shapeRendering="crispEdges"
                 >
-                  <path d={qrMatrix.pathData} fill="#79C8E8" />
+                  <path d={qrMatrix.pathData} fill="#8AD4F2" />
                 </svg>
               </div>
             </div>

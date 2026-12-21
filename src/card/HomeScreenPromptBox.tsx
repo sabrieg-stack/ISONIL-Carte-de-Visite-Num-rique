@@ -173,7 +173,7 @@ export function HomeScreenPromptBox({
   return (
     <section
       aria-label={t.homeScreenHint.regionAria}
-      className={`isonil-enter isonil-delay-11 isonil-glass-shell mt-5 rounded-2xl border p-4 sm:p-5 no-print ${langAnimClass}`}
+      className={`isonil-enter isonil-delay-4 isonil-glass-shell mt-5 rounded-2xl border p-4 sm:p-5 no-print ${langAnimClass}`}
     >
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-start gap-3 min-w-0">

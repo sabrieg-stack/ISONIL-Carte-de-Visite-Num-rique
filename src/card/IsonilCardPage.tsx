@@ -143,12 +143,12 @@ interface SectionHeadingProps {
 
 function SectionHeading({ id, label, isRtl }: SectionHeadingProps) {
   return (
-    <div className="flex items-center gap-3 mb-3">
+    <div className="flex items-center gap-3.5 mb-3.5">
       <span aria-hidden="true" className="isonil-gold-rule-start h-px flex-1" />
       <h2
         id={id}
         className={`text-[#DFC57B] font-semibold shrink-0 text-center ${
-          isRtl ? 'text-xs sm:text-[13px] tracking-normal' : 'text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em]'
+          isRtl ? 'text-[12.5px] sm:text-[13px]' : 'text-[12px] sm:text-[12.5px] tracking-[0.03em]'
         }`}
       >
         {label}
@@ -160,8 +160,6 @@ function SectionHeading({ id, label, isRtl }: SectionHeadingProps) {
 
 export function IsonilCardPage() {
   const [lang, setLang] = useState<CardLanguage>(getInitialLanguage);
-  const [initialIntroDir] = useState<'ltr' | 'rtl'>(() => CARD_TRANSLATIONS[lang].dir);
-  const [introSettled, setIntroSettled] = useState(false);
   const [isFavorite, setIsFavorite] = useState<boolean>(getSavedFavorite);
   const [favoritesModalOpen, setFavoritesModalOpen] = useState(false);
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
@@ -199,7 +197,6 @@ export function IsonilCardPage() {
   const handleSelectLanguage = (nextLang: CardLanguage) => {
     if (nextLang === lang) return;
     triggerSubtleHaptic();
-    setIntroSettled(true);
     setLang(nextLang);
     setLangAnimPhase((prev) => (prev === 'a' ? 'b' : 'a'));
     try {
@@ -257,10 +254,6 @@ export function IsonilCardPage() {
   }, [lang, t.dir, t.metaTitle, t.metaDescription, t.share.title, t.share.text]);
 
   useEffect(() => {
-    const introDoneTimer = window.setTimeout(() => {
-      setIntroSettled(true);
-    }, 3750);
-
     const handleHashChange = () => {
       const params = new URLSearchParams(window.location.search);
       setNfcModalOpen(
@@ -269,7 +262,6 @@ export function IsonilCardPage() {
     };
     window.addEventListener('hashchange', handleHashChange);
     return () => {
-      window.clearTimeout(introDoneTimer);
       window.removeEventListener('hashchange', handleHashChange);
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
       if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
@@ -382,12 +374,13 @@ export function IsonilCardPage() {
     setFavoritesModalOpen(true);
   };
 
-  // Uniform, clean 2-column paired action card (engineered for 360px–430px mobile & desktop)
+  // Uniform, eye-resting 2-column paired action tile (mobile-first ergonomics + desktop poise)
   const pairCardClass =
-    'isonil-btn isonil-glass-tile group w-full min-w-0 min-h-[82px] sm:min-h-[88px] px-2.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl border text-[#F1F5F9] hover:text-white text-[12px] min-[390px]:text-[12.5px] sm:text-[13.5px] font-medium flex flex-col items-center justify-center gap-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer';
+    'isonil-btn isonil-glass-tile group w-full min-w-0 min-h-[86px] sm:min-h-[92px] px-3 sm:px-4 py-3.5 sm:py-4 rounded-2xl border text-[#F1F5F9] hover:text-white text-[12.5px] sm:text-[13.5px] font-medium flex flex-col items-center justify-center gap-2.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer';
 
-  const iconBadgeBase =
-    'isonil-btn-icon w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center shrink-0';
+  // Soft borderless tinted icon well — eliminates harsh "box-inside-box-inside-box" clutter
+  const iconWellBase =
+    'isonil-btn-icon w-10 h-10 rounded-xl flex items-center justify-center shrink-0';
 
   return (
     <div
@@ -397,13 +390,13 @@ export function IsonilCardPage() {
         isRtl ? 'font-[var(--font-arabic)]' : 'font-[var(--font-sans)]'
       }`}
     >
-      {/* Whisper-quiet ambient depth */}
+      {/* Whisper-quiet ambient navy depth — calm, glare-free backdrop */}
       <div
         aria-hidden="true"
-        className="isonil-bg-atmosphere pointer-events-none fixed inset-0 overflow-hidden"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
       >
-        <div className="absolute -top-36 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[640px] h-[340px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(121,200,232,0.08),transparent_72%)] blur-3xl" />
-        <div className="absolute bottom-[-14%] end-[6%] w-[440px] h-[280px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(223,197,123,0.04),transparent_75%)] blur-3xl" />
+        <div className="absolute -top-40 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 w-[680px] h-[340px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(121,200,232,0.065),transparent_72%)] blur-3xl" />
+        <div className="absolute bottom-[-14%] end-[8%] w-[460px] h-[280px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(223,197,123,0.035),transparent_75%)] blur-3xl" />
       </div>
 
       <a
@@ -414,17 +407,17 @@ export function IsonilCardPage() {
         {t.skipToContent}
       </a>
 
-      <main id="isonil-card-main" className="relative z-10 w-full max-w-[1100px] mx-auto safe-area-main">
-        {/* Compact Mobile-First Top Bar: saves vertical space on phones, balanced on desktop */}
-        <header className="isonil-fade flex items-center justify-center sm:justify-between gap-3 mb-3.5 sm:mb-6 no-print">
+      <main id="isonil-card-main" className="relative z-10 w-full max-w-[1060px] mx-auto safe-area-main">
+        {/* Clean Top Bar: focused language switcher on mobile, balanced descriptor + switcher on desktop */}
+        <header className="isonil-fade flex items-center justify-center sm:justify-between gap-4 mb-4 sm:mb-6 no-print">
           <p
-            className={`hidden sm:inline-flex items-center gap-2.5 text-[13px] font-medium text-[#A9BCCF] leading-snug ${
-              isRtl ? '' : 'tracking-[0.03em]'
+            className={`hidden sm:inline-flex items-center gap-2.5 text-[13px] font-medium text-[#A6BACD] leading-snug ${
+              isRtl ? '' : 'tracking-[0.02em]'
             } ${langAnimClass}`}
           >
             <span
               aria-hidden="true"
-              className="inline-block w-5 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DFC57B]/85 to-transparent shrink-0"
+              className="inline-block w-5 h-px bg-gradient-to-r rtl:bg-gradient-to-l from-[#DFC57B]/80 to-transparent shrink-0"
             />
             <span>{t.cardKicker}</span>
           </p>
@@ -445,10 +438,10 @@ export function IsonilCardPage() {
                   aria-label={`${t.languageSelectorAria}: ${CARD_TRANSLATIONS[code].langName}`}
                   aria-pressed={active}
                   lang={code}
-                  className={`isonil-tab-btn min-h-[44px] min-w-[54px] sm:min-w-[46px] px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
+                  className={`isonil-tab-btn min-h-[44px] min-w-[54px] sm:min-w-[48px] px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
                     active
-                      ? 'bg-[#79C8E8]/18 border border-[#79C8E8]/50 text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]'
-                      : 'border border-transparent text-[#94A8BC] hover:text-white hover:bg-white/[0.05]'
+                      ? 'bg-[#79C8E8]/16 border border-[#79C8E8]/45 text-[#F8FAFC] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                      : 'border border-transparent text-[#94A8BC] hover:text-white hover:bg-white/[0.04]'
                   }`}
                 >
                   {label}
@@ -458,60 +451,55 @@ export function IsonilCardPage() {
           </div>
         </header>
 
-        {/* Balanced 2-Column Desktop / Mobile-First Single-Column Stack */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-7 items-start">
+        {/* Poised 7/5 Desktop Split & Ergonomic Mobile Stack */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-7 items-start">
           {/* MAIN EXECUTIVE CARD */}
-          <article className="isonil-enter isonil-delay-1 isonil-glass-shell order-1 lg:col-span-8 rounded-2xl border overflow-hidden flex flex-col min-w-0">
-            {/* A. Clean Brand Header: Official Logo + ISONIL + Concise Activity */}
-            <div className="isonil-glass-header relative px-4 min-[390px]:px-5 sm:px-7 py-5 sm:py-6 border-b border-[#94B0CC]/14">
-              <div
-                data-intro-dir={initialIntroDir}
-                className={`relative z-10 ${introSettled ? 'isonil-intro-settled' : ''}`}
-              >
-                <div className="flex items-center gap-3.5 min-[390px]:gap-4 sm:gap-5">
-                  {/* Official ISONIL Logo — original proportions preserved, #E50914 strictly inside logo */}
-                  <div className="isonil-intro-frame isonil-glass-logo w-[64px] h-[64px] min-[390px]:w-[70px] min-[390px]:h-[70px] sm:w-[82px] sm:h-[82px] shrink-0 rounded-2xl border border-[#CBD5E1]/28 flex items-center justify-center p-1">
-                    {!logoFailed ? (
-                      <picture className="isonil-intro-mark w-full h-full flex items-center justify-center">
-                        <source srcSet={ISONIL_CONTACT.logoWebpSrc} type="image/webp" />
-                        <img
-                          src={ISONIL_CONTACT.logoSrc}
-                          alt={t.aria.logoAlt}
-                          width={82}
-                          height={82}
-                          decoding="sync"
-                          fetchPriority="high"
-                          referrerPolicy="no-referrer"
-                          onError={() => setLogoFailed(true)}
-                          className="w-full h-full object-contain scale-[1.12] [clip-path:inset(5.5%)] bg-transparent"
-                        />
-                      </picture>
-                    ) : (
-                      <span className="isonil-intro-mark text-3xl sm:text-4xl font-bold text-[#E50914] tracking-tight">
-                        i
-                      </span>
-                    )}
-                  </div>
+          <article className="isonil-enter isonil-glass-shell order-1 lg:col-span-7 rounded-2xl border overflow-hidden flex flex-col min-w-0">
+            {/* A. Instant-Availability Brand Header: Official Logo + ISONIL + Concise Activity */}
+            <div className="isonil-glass-header relative px-5 sm:px-7 py-5 sm:py-6 border-b border-[#9AB6D2]/12">
+              <div className="flex items-center gap-4 sm:gap-5">
+                {/* Official ISONIL Logo — original proportions preserved, #E50914 strictly inside logo */}
+                <div className="isonil-glass-logo w-[66px] h-[66px] min-[390px]:w-[72px] min-[390px]:h-[72px] sm:w-[80px] sm:h-[80px] shrink-0 rounded-2xl border border-[#CBD5E1]/24 flex items-center justify-center p-1">
+                  {!logoFailed ? (
+                    <picture className="w-full h-full flex items-center justify-center">
+                      <source srcSet={ISONIL_CONTACT.logoWebpSrc} type="image/webp" />
+                      <img
+                        src={ISONIL_CONTACT.logoSrc}
+                        alt={t.aria.logoAlt}
+                        width={80}
+                        height={80}
+                        decoding="sync"
+                        fetchPriority="high"
+                        referrerPolicy="no-referrer"
+                        onError={() => setLogoFailed(true)}
+                        className="w-full h-full object-contain scale-[1.12] [clip-path:inset(5.5%)] bg-transparent"
+                      />
+                    </picture>
+                  ) : (
+                    <span className="text-3xl sm:text-4xl font-bold text-[#E50914] tracking-tight">
+                      i
+                    </span>
+                  )}
+                </div>
 
-                  <div className="min-w-0 flex-1 text-start">
-                    <h1 className="isonil-intro-brand text-[24px] min-[390px]:text-[27px] sm:text-[32px] font-bold tracking-[0.1em] text-[#FFFFFF] leading-none">
-                      <span dir="ltr" className="ltr-isolate">
-                        {ISONIL_CONTACT.company}
-                      </span>
-                    </h1>
-                    <p
-                      dir={t.dir}
-                      className={`isonil-intro-slogan mt-1.5 sm:mt-2 text-xs min-[390px]:text-[13px] sm:text-[15px] font-normal text-[#C2D1E0] leading-snug ${langAnimClass}`}
-                    >
-                      {t.businessActivity}
-                    </p>
-                  </div>
+                <div className="min-w-0 flex-1 text-start">
+                  <h1 className="text-[25px] min-[390px]:text-[28px] sm:text-[31px] font-bold tracking-[0.1em] text-[#FFFFFF] leading-none">
+                    <span dir="ltr" className="ltr-isolate">
+                      {ISONIL_CONTACT.company}
+                    </span>
+                  </h1>
+                  <p
+                    dir={t.dir}
+                    className={`mt-2 text-[13px] sm:text-[14.5px] font-normal text-[#C2D2E1] leading-snug text-balance ${langAnimClass}`}
+                  >
+                    {t.businessActivity}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Card Body: Strict Logical 2-Per-Row Paired Layout */}
-            <div className="p-4 min-[390px]:p-5 sm:p-7 flex flex-col gap-5 sm:gap-6">
+            {/* Card Body: Calm Breathing Room & Strict 2-Per-Row Paired Symmetry */}
+            <div className="p-4 min-[390px]:p-5 sm:p-7 flex flex-col gap-6 sm:gap-7">
               {/* B. Group 1 — Contact (2x2: WhatsApp | Call, Email | Save Contact) */}
               <section
                 aria-labelledby="isonil-group-contact-heading"
@@ -523,20 +511,20 @@ export function IsonilCardPage() {
                   isRtl={isRtl}
                 />
 
-                <div className="grid grid-cols-2 gap-2.5 min-[390px]:gap-3 sm:gap-3.5">
+                <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
                   {/* 1. WhatsApp */}
                   <a
                     href={whatsappDirectHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.whatsappAction}
-                    className={`isonil-enter isonil-delay-2 ${pairCardClass}`}
+                    className={`isonil-enter isonil-delay-1 ${pairCardClass}`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#25D366]/12 border-[#25D366]/28 text-[#25D366] group-hover:bg-[#25D366]/18`}
+                      className={`${iconWellBase} bg-[#34D399]/11 text-[#34D399] group-hover:bg-[#34D399]/17`}
                     >
-                      <MessageCircle strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <MessageCircle strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.whatsapp}</span>
                   </a>
@@ -545,13 +533,13 @@ export function IsonilCardPage() {
                   <a
                     href={ISONIL_CONTACT.phoneHref}
                     aria-label={t.aria.callAction}
-                    className={`isonil-enter isonil-delay-3 ${pairCardClass}`}
+                    className={`isonil-enter isonil-delay-1 ${pairCardClass}`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#38BDF8]/12 border-[#38BDF8]/28 text-[#38BDF8] group-hover:bg-[#38BDF8]/18`}
+                      className={`${iconWellBase} bg-[#79C8E8]/11 text-[#79C8E8] group-hover:bg-[#79C8E8]/18`}
                     >
-                      <Phone strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <Phone strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.call}</span>
                   </a>
@@ -560,40 +548,40 @@ export function IsonilCardPage() {
                   <a
                     href={emailDirectHref}
                     aria-label={t.aria.emailAction}
-                    className={`isonil-enter isonil-delay-4 ${pairCardClass}`}
+                    className={`isonil-enter isonil-delay-2 ${pairCardClass}`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#F5B942]/12 border-[#F5B942]/28 text-[#F5B942] group-hover:bg-[#F5B942]/18`}
+                      className={`${iconWellBase} bg-[#E4C377]/11 text-[#E4C377] group-hover:bg-[#E4C377]/17`}
                     >
-                      <Mail strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <Mail strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.email}</span>
                   </a>
 
-                  {/* 4. Save Contact (Highlighted Cyan Rim — Client-Side vCard Blob) */}
+                  {/* 4. Save Contact (Highlighted Cyan Accent — Client-Side vCard Blob) */}
                   <button
                     type="button"
                     onClick={handleSaveContact}
                     aria-label={t.aria.saveContactAction}
-                    className={`isonil-enter isonil-delay-5 isonil-btn-primary group w-full min-w-0 min-h-[82px] sm:min-h-[88px] px-2.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl text-[#FFFFFF] text-[12px] min-[390px]:text-[12.5px] sm:text-[13.5px] font-semibold flex flex-col items-center justify-center gap-2 text-center shadow-[0_10px_24px_-14px_rgba(121,200,232,0.36)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
+                    className={`isonil-enter isonil-delay-2 isonil-btn-primary group w-full min-w-0 min-h-[86px] sm:min-h-[92px] px-3 sm:px-4 py-3.5 sm:py-4 rounded-2xl text-[#FFFFFF] text-[12.5px] sm:text-[13.5px] font-semibold flex flex-col items-center justify-center gap-2.5 text-center shadow-[0_8px_22px_-14px_rgba(121,200,232,0.34)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
                       contactSavedFeedback
-                        ? 'border border-[#2DD4BF]/75 bg-gradient-to-b from-[#2DD4BF]/22 via-[#13334F] to-[#0E233B]'
-                        : 'border border-[#79C8E8]/50 hover:border-[#79C8E8]/80 bg-gradient-to-b from-[#79C8E8]/16 via-[#142F50] to-[#0E223B] hover:from-[#79C8E8]/24'
+                        ? 'border border-[#34D399]/65 bg-gradient-to-b from-[#34D399]/18 via-[#14334C] to-[#0E233A]'
+                        : 'border border-[#79C8E8]/45 hover:border-[#79C8E8]/75 bg-gradient-to-b from-[#79C8E8]/14 via-[#142F4F] to-[#0E223A] hover:from-[#79C8E8]/21'
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} ${
+                      className={`${iconWellBase} ${
                         contactSavedFeedback
-                          ? 'bg-[#25D366]/18 border-[#25D366]/40 text-[#25D366]'
-                          : 'bg-[#2DD4BF]/14 border-[#2DD4BF]/32 text-[#2DD4BF]'
+                          ? 'bg-[#34D399]/16 text-[#34D399]'
+                          : 'bg-[#5EEAD4]/12 text-[#5EEAD4] group-hover:bg-[#5EEAD4]/18'
                       }`}
                     >
                       {contactSavedFeedback ? (
-                        <Check strokeWidth={2.1} className="isonil-check-pop w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                        <Check strokeWidth={2.1} className="isonil-check-pop w-[19px] h-[19px]" />
                       ) : (
-                        <UserPlus strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                        <UserPlus strokeWidth={1.75} className="w-[19px] h-[19px]" />
                       )}
                     </span>
                     <span className="leading-snug text-balance">
@@ -614,8 +602,8 @@ export function IsonilCardPage() {
                   isRtl={isRtl}
                 />
 
-                <div className="grid grid-cols-2 gap-2.5 min-[390px]:gap-3 sm:gap-3.5">
-                  {/* 1. Request a Quote — Distinguished Brushed-Gold Primary Business Goal */}
+                <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
+                  {/* 1. Request a Quote — Distinguished Brushed-Gold Primary Business Action */}
                   <button
                     type="button"
                     onClick={() => {
@@ -624,13 +612,13 @@ export function IsonilCardPage() {
                     }}
                     aria-haspopup="dialog"
                     aria-label={t.aria.requestQuoteAction}
-                    className="isonil-enter isonil-delay-6 isonil-btn isonil-gold-cta group w-full min-w-0 min-h-[82px] sm:min-h-[88px] px-2.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl border text-[#FFFFFF] text-[12px] min-[390px]:text-[12.5px] sm:text-[13.5px] font-semibold flex flex-col items-center justify-center gap-2 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC57B] cursor-pointer"
+                    className="isonil-enter isonil-delay-3 isonil-btn isonil-gold-cta group w-full min-w-0 min-h-[86px] sm:min-h-[92px] px-3 sm:px-4 py-3.5 sm:py-4 rounded-2xl border text-[#FFFFFF] text-[12.5px] sm:text-[13.5px] font-semibold flex flex-col items-center justify-center gap-2.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC57B] cursor-pointer"
                   >
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#DFC57B]/16 border-[#DFC57B]/38 text-[#DFC57B] group-hover:bg-[#DFC57B]/24`}
+                      className={`${iconWellBase} bg-[#DFC57B]/15 text-[#DFC57B] group-hover:bg-[#DFC57B]/22`}
                     >
-                      <Briefcase strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <Briefcase strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.requestQuote}</span>
                   </button>
@@ -641,18 +629,18 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.thermalCalculatorAction}
-                    className={`relative isonil-enter isonil-delay-7 ${pairCardClass}`}
+                    className={`relative isonil-enter isonil-delay-3 ${pairCardClass}`}
                   >
                     <ArrowUpRight
                       strokeWidth={1.65}
                       aria-hidden="true"
-                      className="absolute top-2.5 end-2.5 w-3.5 h-3.5 text-[#94A8BC]/65 group-hover:text-[#FB923C] transition-colors rtl:-scale-x-100 pointer-events-none"
+                      className="absolute top-3 end-3 w-3.5 h-3.5 text-[#94A8BC]/55 group-hover:text-[#F0AC6C] transition-colors rtl:-scale-x-100 pointer-events-none"
                     />
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#FB923C]/12 border-[#FB923C]/28 text-[#FB923C] group-hover:bg-[#FB923C]/18`}
+                      className={`${iconWellBase} bg-[#F0AC6C]/11 text-[#F0AC6C] group-hover:bg-[#F0AC6C]/18`}
                     >
-                      <Calculator strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <Calculator strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.thermalCalculator}</span>
                   </a>
@@ -663,18 +651,18 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.clientPortalAction}
-                    className={`relative isonil-enter isonil-delay-8 ${pairCardClass}`}
+                    className={`relative isonil-enter isonil-delay-4 ${pairCardClass}`}
                   >
                     <ArrowUpRight
                       strokeWidth={1.65}
                       aria-hidden="true"
-                      className="absolute top-2.5 end-2.5 w-3.5 h-3.5 text-[#94A8BC]/65 group-hover:text-[#60A5FA] transition-colors rtl:-scale-x-100 pointer-events-none"
+                      className="absolute top-3 end-3 w-3.5 h-3.5 text-[#94A8BC]/55 group-hover:text-[#7FB3F5] transition-colors rtl:-scale-x-100 pointer-events-none"
                     />
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#60A5FA]/12 border-[#60A5FA]/28 text-[#60A5FA] group-hover:bg-[#60A5FA]/18`}
+                      className={`${iconWellBase} bg-[#7FB3F5]/11 text-[#7FB3F5] group-hover:bg-[#7FB3F5]/18`}
                     >
-                      <LayoutDashboard strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <LayoutDashboard strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.clientPortal}</span>
                   </a>
@@ -685,18 +673,18 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.companyProfileAction}
-                    className={`relative isonil-enter isonil-delay-9 ${pairCardClass}`}
+                    className={`relative isonil-enter isonil-delay-4 ${pairCardClass}`}
                   >
                     <ArrowUpRight
                       strokeWidth={1.65}
                       aria-hidden="true"
-                      className="absolute top-2.5 end-2.5 w-3.5 h-3.5 text-[#94A8BC]/65 group-hover:text-[#A78BFA] transition-colors rtl:-scale-x-100 pointer-events-none"
+                      className="absolute top-3 end-3 w-3.5 h-3.5 text-[#94A8BC]/55 group-hover:text-[#B4A0F8] transition-colors rtl:-scale-x-100 pointer-events-none"
                     />
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#A78BFA]/12 border-[#A78BFA]/28 text-[#A78BFA] group-hover:bg-[#A78BFA]/18`}
+                      className={`${iconWellBase} bg-[#B4A0F8]/11 text-[#B4A0F8] group-hover:bg-[#B4A0F8]/18`}
                     >
-                      <FileText strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <FileText strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.companyProfile}</span>
                   </a>
@@ -714,25 +702,25 @@ export function IsonilCardPage() {
                   isRtl={isRtl}
                 />
 
-                <div className="grid grid-cols-2 gap-2.5 min-[390px]:gap-3 sm:gap-3.5">
+                <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
                   {/* 1. Website */}
                   <a
                     href={ISONIL_CONTACT.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.websiteAction}
-                    className={`relative isonil-enter isonil-delay-10 ${pairCardClass}`}
+                    className={`relative isonil-enter isonil-delay-5 ${pairCardClass}`}
                   >
                     <ArrowUpRight
                       strokeWidth={1.65}
                       aria-hidden="true"
-                      className="absolute top-2.5 end-2.5 w-3.5 h-3.5 text-[#94A8BC]/65 group-hover:text-[#38BDF8] transition-colors rtl:-scale-x-100 pointer-events-none"
+                      className="absolute top-3 end-3 w-3.5 h-3.5 text-[#94A8BC]/55 group-hover:text-[#79C8E8] transition-colors rtl:-scale-x-100 pointer-events-none"
                     />
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#38BDF8]/12 border-[#38BDF8]/28 text-[#38BDF8] group-hover:bg-[#38BDF8]/18`}
+                      className={`${iconWellBase} bg-[#79C8E8]/11 text-[#79C8E8] group-hover:bg-[#79C8E8]/18`}
                     >
-                      <Globe strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <Globe strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.website}</span>
                   </a>
@@ -743,28 +731,28 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.locationAction}
-                    className={`relative isonil-enter isonil-delay-11 ${pairCardClass}`}
+                    className={`relative isonil-enter isonil-delay-5 ${pairCardClass}`}
                   >
                     <ArrowUpRight
                       strokeWidth={1.65}
                       aria-hidden="true"
-                      className="absolute top-2.5 end-2.5 w-3.5 h-3.5 text-[#94A8BC]/65 group-hover:text-[#FB7185] transition-colors rtl:-scale-x-100 pointer-events-none"
+                      className="absolute top-3 end-3 w-3.5 h-3.5 text-[#94A8BC]/55 group-hover:text-[#F08A9B] transition-colors rtl:-scale-x-100 pointer-events-none"
                     />
                     <span
                       aria-hidden="true"
-                      className={`${iconBadgeBase} bg-[#FB7185]/12 border-[#FB7185]/28 text-[#FB7185] group-hover:bg-[#FB7185]/18`}
+                      className={`${iconWellBase} bg-[#F08A9B]/11 text-[#F08A9B] group-hover:bg-[#F08A9B]/18`}
                     >
-                      <MapPin strokeWidth={1.75} className="w-[18px] h-[18px] sm:w-[19px] sm:h-[19px]" />
+                      <MapPin strokeWidth={1.75} className="w-[19px] h-[19px]" />
                     </span>
                     <span className="leading-snug text-balance">{t.actions.location}</span>
                   </a>
                 </div>
               </section>
 
-              {/* E. Group 4 — Follow Us: Native Dark-Navy Architectural Social Cards (LinkedIn, Facebook, Instagram ONLY) */}
+              {/* E. Group 4 — Follow Us: Crisp Native Architectural Social Cards (Zero Truncation on Any Phone Width) */}
               <section
                 aria-labelledby="isonil-follow-us-heading"
-                className={`isonil-enter isonil-delay-11 no-print ${langAnimClass}`}
+                className={`isonil-enter isonil-delay-6 no-print ${langAnimClass}`}
               >
                 <SectionHeading
                   id="isonil-follow-us-heading"
@@ -779,15 +767,15 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.linkedinAction}
-                    className="isonil-btn isonil-glass-tile group min-h-[54px] px-2.5 sm:px-3.5 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-[#E2E8F0] hover:text-white hover:!border-[#38BDF8]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
+                    className="isonil-btn isonil-glass-tile group min-h-[68px] min-[430px]:min-h-[54px] px-2.5 sm:px-3.5 py-2.5 rounded-2xl border flex flex-col min-[430px]:flex-row items-center justify-center gap-1.5 min-[430px]:gap-2.5 text-[#E2E8F0] hover:text-white hover:!border-[#79C8E8]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
                   >
                     <span
                       aria-hidden="true"
-                      className="isonil-btn-icon w-8 h-8 rounded-lg bg-[#0A66C2]/18 border border-[#38BDF8]/25 text-[#38BDF8] flex items-center justify-center shrink-0"
+                      className="isonil-btn-icon w-8 h-8 rounded-lg bg-[#0A66C2]/15 text-[#67C2EB] group-hover:bg-[#0A66C2]/22 flex items-center justify-center shrink-0"
                     >
                       <LinkedInIcon className="w-[16px] h-[16px]" />
                     </span>
-                    <span dir="ltr" className="ltr-isolate text-[11.5px] sm:text-xs font-medium truncate">
+                    <span dir="ltr" className="ltr-isolate text-[11.5px] sm:text-xs font-medium whitespace-nowrap">
                       LinkedIn
                     </span>
                   </a>
@@ -798,15 +786,15 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.facebookAction}
-                    className="isonil-btn isonil-glass-tile group min-h-[54px] px-2.5 sm:px-3.5 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-[#E2E8F0] hover:text-white hover:!border-[#60A5FA]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
+                    className="isonil-btn isonil-glass-tile group min-h-[68px] min-[430px]:min-h-[54px] px-2.5 sm:px-3.5 py-2.5 rounded-2xl border flex flex-col min-[430px]:flex-row items-center justify-center gap-1.5 min-[430px]:gap-2.5 text-[#E2E8F0] hover:text-white hover:!border-[#7FB3F5]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
                   >
                     <span
                       aria-hidden="true"
-                      className="isonil-btn-icon w-8 h-8 rounded-lg bg-[#1877F2]/18 border border-[#60A5FA]/25 text-[#60A5FA] flex items-center justify-center shrink-0"
+                      className="isonil-btn-icon w-8 h-8 rounded-lg bg-[#1877F2]/15 text-[#7FB3F5] group-hover:bg-[#1877F2]/22 flex items-center justify-center shrink-0"
                     >
                       <FacebookIcon className="w-[16px] h-[16px]" />
                     </span>
-                    <span dir="ltr" className="ltr-isolate text-[11.5px] sm:text-xs font-medium truncate">
+                    <span dir="ltr" className="ltr-isolate text-[11.5px] sm:text-xs font-medium whitespace-nowrap">
                       Facebook
                     </span>
                   </a>
@@ -817,31 +805,31 @@ export function IsonilCardPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.aria.instagramAction}
-                    className="isonil-btn isonil-glass-tile group min-h-[54px] px-2.5 sm:px-3.5 py-2.5 rounded-2xl border flex items-center justify-center gap-2 text-[#E2E8F0] hover:text-white hover:!border-[#F472B6]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
+                    className="isonil-btn isonil-glass-tile group min-h-[68px] min-[430px]:min-h-[54px] px-2.5 sm:px-3.5 py-2.5 rounded-2xl border flex flex-col min-[430px]:flex-row items-center justify-center gap-1.5 min-[430px]:gap-2.5 text-[#E2E8F0] hover:text-white hover:!border-[#F092B8]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
                   >
                     <span
                       aria-hidden="true"
-                      className="isonil-btn-icon w-8 h-8 rounded-lg bg-[#E1306C]/16 border border-[#F472B6]/28 text-[#F472B6] flex items-center justify-center shrink-0"
+                      className="isonil-btn-icon w-8 h-8 rounded-lg bg-[#E1306C]/14 text-[#F092B8] group-hover:bg-[#E1306C]/22 flex items-center justify-center shrink-0"
                     >
                       <InstagramIcon className="w-[16px] h-[16px]" />
                     </span>
-                    <span dir="ltr" className="ltr-isolate text-[11.5px] sm:text-xs font-medium truncate">
+                    <span dir="ltr" className="ltr-isolate text-[11.5px] sm:text-xs font-medium whitespace-nowrap">
                       Instagram
                     </span>
                   </a>
                 </div>
               </section>
 
-              {/* Clean 2-Column Utility Pair (Share Card | Favorites) — Zero Cramped Truncation on Mobile */}
+              {/* Calm 2-Column Utility Pair (Share Card | Favorites) */}
               <div className="no-print">
-                <div className="isonil-glass-well rounded-2xl border overflow-hidden grid grid-cols-2 divide-x divide-[#94B0CC]/14 rtl:divide-x-reverse">
+                <div className="isonil-glass-well rounded-2xl border overflow-hidden grid grid-cols-2 divide-x divide-[#9AB6D2]/12 rtl:divide-x-reverse">
                   <button
                     type="button"
                     onClick={handleShareCard}
                     aria-label={t.aria.shareCardAction}
                     className="group min-h-[48px] px-3 sm:px-4 py-2.5 text-xs sm:text-[13px] font-medium text-[#E2E8F0] hover:text-white hover:bg-white/[0.04] inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
                   >
-                    <Share2 strokeWidth={1.7} className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                    <Share2 strokeWidth={1.7} className="w-4 h-4 text-[#79C8E8] shrink-0" />
                     <span className="truncate">{t.actions.shareCard}</span>
                   </button>
 
@@ -869,10 +857,10 @@ export function IsonilCardPage() {
             </div>
           </article>
 
-          {/* STANDALONE SIDEBAR: Cyan #79C8E8 Real QR Code + Official Contact Ledger */}
-          <aside className="order-2 lg:col-span-4 min-w-0 flex flex-col gap-4 sm:gap-5">
+          {/* STANDALONE SIDEBAR: High-Legibility Cyan QR Code + Official Contact Ledger */}
+          <aside className="order-2 lg:col-span-5 min-w-0 flex flex-col gap-5 sm:gap-6">
             {/* F. Group 5 — Digital Business Card & Cyan QR Code */}
-            <div id="isonil-qr-section" className="isonil-enter isonil-delay-2 scroll-mt-4">
+            <div id="isonil-qr-section" className="isonil-enter isonil-delay-1 scroll-mt-4">
               <QrCodePanel
                 t={t}
                 langAnimClass={langAnimClass}
@@ -887,9 +875,9 @@ export function IsonilCardPage() {
             {/* G. Official Contact Details Ledger */}
             <section
               aria-label={t.sections.contactDetails}
-              className={`isonil-enter isonil-delay-11 isonil-glass-shell rounded-2xl border p-4 min-[390px]:p-5 sm:p-6 ${langAnimClass}`}
+              className={`isonil-enter isonil-delay-2 isonil-glass-shell rounded-2xl border p-5 sm:p-6 ${langAnimClass}`}
             >
-              {/* Mobile collapsible disclosure */}
+              {/* Mobile collapsible disclosure with calm instant contact preview */}
               <button
                 type="button"
                 onClick={() => {
@@ -898,14 +886,20 @@ export function IsonilCardPage() {
                 }}
                 aria-expanded={mobileDetailsOpen}
                 aria-controls="isonil-contact-details-body"
-                className="lg:hidden group w-full min-h-[46px] flex items-center justify-between gap-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] rounded-xl cursor-pointer no-print"
+                className="lg:hidden group w-full min-h-[48px] flex items-center justify-between gap-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] rounded-xl cursor-pointer no-print"
               >
                 <div className="min-w-0">
-                  <span className="block text-sm font-semibold text-[#DFC57B]">
+                  <span className="block text-[13.5px] font-semibold text-[#DFC57B]">
                     {t.sections.contactDetails}
                   </span>
-                  <span className="block text-xs text-[#94A8BC] mt-0.5 truncate">
-                    {t.sections.contactDetailsHint}
+                  <span className="block text-xs text-[#9AB0C4] mt-0.5 truncate">
+                    <span dir="ltr" className="ltr-isolate font-mono tabular-nums">
+                      {ISONIL_CONTACT.phoneDisplay}
+                    </span>
+                    <span aria-hidden="true" className="mx-1.5 text-[#9AB0C4]/50">·</span>
+                    <span dir="ltr" className="ltr-isolate">
+                      {ISONIL_CONTACT.email}
+                    </span>
                   </span>
                 </div>
                 <span
@@ -926,7 +920,7 @@ export function IsonilCardPage() {
                 <h2
                   id="isonil-contact-details-heading"
                   className={`text-[#DFC57B] font-semibold ${
-                    isRtl ? 'text-xs' : 'text-[11px] uppercase tracking-[0.14em]'
+                    isRtl ? 'text-[13px]' : 'text-[12.5px] tracking-[0.02em]'
                   }`}
                 >
                   {t.sections.contactDetails}
@@ -939,8 +933,8 @@ export function IsonilCardPage() {
                 >
                   {copiedField === 'all' ? (
                     <>
-                      <Check strokeWidth={1.9} className="isonil-check-pop w-3.5 h-3.5 text-[#25D366]" />
-                      <span className="text-[#25D366]">{t.actions.copied}</span>
+                      <Check strokeWidth={1.9} className="isonil-check-pop w-3.5 h-3.5 text-[#34D399]" />
+                      <span className="text-[#34D399]">{t.actions.copied}</span>
                     </>
                   ) : (
                     <>
@@ -954,7 +948,7 @@ export function IsonilCardPage() {
               <div
                 id="isonil-contact-details-body"
                 className={`${
-                  mobileDetailsOpen ? 'block mt-3 pt-3 border-t border-[#94B0CC]/14' : 'hidden'
+                  mobileDetailsOpen ? 'block mt-3.5 pt-3.5 border-t border-[#9AB6D2]/12' : 'hidden'
                 } lg:block lg:mt-0 lg:pt-0 lg:border-t-0 print:block print:mt-0 print:pt-0 print:border-t-0`}
               >
                 <div className="flex lg:hidden justify-end mb-1.5 no-print">
@@ -966,8 +960,8 @@ export function IsonilCardPage() {
                   >
                     {copiedField === 'all' ? (
                       <>
-                        <Check strokeWidth={1.9} className="isonil-check-pop w-3.5 h-3.5 text-[#25D366]" />
-                        <span className="text-[#25D366]">{t.actions.copied}</span>
+                        <Check strokeWidth={1.9} className="isonil-check-pop w-3.5 h-3.5 text-[#34D399]" />
+                        <span className="text-[#34D399]">{t.actions.copied}</span>
                       </>
                     ) : (
                       <>
@@ -978,11 +972,11 @@ export function IsonilCardPage() {
                   </button>
                 </div>
 
-                <dl className="divide-y divide-[#94B0CC]/12">
+                <dl className="divide-y divide-[#9AB6D2]/10">
                   {/* Phone & WhatsApp (+212 710 738 409) */}
-                  <div className="py-1.5 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
-                    <div className="relative min-w-0 flex-1 min-h-[50px] py-1.5 flex items-center gap-3 group">
-                      <Phone aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                  <div className="py-2 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
+                    <div className="relative min-w-0 flex-1 min-h-[48px] py-1 flex items-center gap-3 group">
+                      <Phone aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#79C8E8] shrink-0" />
                       <div className="min-w-0 flex-1">
                         <dt className="text-[11px] font-medium text-[#94A8BC]">{t.fields.phoneAndWhatsapp}</dt>
                         <dd className="mt-0.5">
@@ -1005,7 +999,7 @@ export function IsonilCardPage() {
                       aria-label={t.aria.copyPhone}
                       className={`relative z-10 isonil-icon-btn min-h-[44px] min-w-[44px] px-2 rounded-xl flex items-center justify-center shrink-0 no-print focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
                         copiedField === 'phone'
-                          ? 'bg-[#25D366]/14 text-[#25D366]'
+                          ? 'bg-[#34D399]/14 text-[#34D399]'
                           : 'text-[#94A8BC] hover:text-white hover:bg-white/[0.06]'
                       }`}
                     >
@@ -1018,9 +1012,9 @@ export function IsonilCardPage() {
                   </div>
 
                   {/* Official Email */}
-                  <div className="py-1.5 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
-                    <div className="relative min-w-0 flex-1 min-h-[50px] py-1.5 flex items-center gap-3 group">
-                      <Mail aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#F5B942] shrink-0" />
+                  <div className="py-2 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
+                    <div className="relative min-w-0 flex-1 min-h-[48px] py-1 flex items-center gap-3 group">
+                      <Mail aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#E4C377] shrink-0" />
                       <div className="min-w-0 flex-1">
                         <dt className="text-[11px] font-medium text-[#94A8BC]">{t.fields.email}</dt>
                         <dd className="mt-0.5">
@@ -1043,7 +1037,7 @@ export function IsonilCardPage() {
                       aria-label={t.aria.copyEmail}
                       className={`relative z-10 isonil-icon-btn min-h-[44px] min-w-[44px] px-2 rounded-xl flex items-center justify-center shrink-0 no-print focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
                         copiedField === 'email'
-                          ? 'bg-[#25D366]/14 text-[#25D366]'
+                          ? 'bg-[#34D399]/14 text-[#34D399]'
                           : 'text-[#94A8BC] hover:text-white hover:bg-white/[0.06]'
                       }`}
                     >
@@ -1056,8 +1050,8 @@ export function IsonilCardPage() {
                   </div>
 
                   {/* Official Website */}
-                  <div className="py-1.5 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
-                    <div className="relative min-w-0 flex-1 min-h-[50px] py-1.5 flex items-center gap-3 group">
+                  <div className="py-2 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
+                    <div className="relative min-w-0 flex-1 min-h-[48px] py-1 flex items-center gap-3 group">
                       <Globe aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#79C8E8] shrink-0" />
                       <div className="min-w-0 flex-1">
                         <dt className="text-[11px] font-medium text-[#94A8BC]">{t.fields.website}</dt>
@@ -1087,9 +1081,9 @@ export function IsonilCardPage() {
                   </div>
 
                   {/* Official Client Portal */}
-                  <div className="py-1.5 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
-                    <div className="relative min-w-0 flex-1 min-h-[50px] py-1.5 flex items-center gap-3 group">
-                      <LayoutDashboard aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                  <div className="py-2 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-center justify-between gap-2">
+                    <div className="relative min-w-0 flex-1 min-h-[48px] py-1 flex items-center gap-3 group">
+                      <LayoutDashboard aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 text-[#7FB3F5] shrink-0" />
                       <div className="min-w-0 flex-1">
                         <dt className="text-[11px] font-medium text-[#94A8BC]">{t.fields.clientPortal}</dt>
                         <dd className="mt-0.5">
@@ -1120,7 +1114,7 @@ export function IsonilCardPage() {
                   {/* Official Address */}
                   <div className="pt-3 pb-1 -mx-2 px-2 rounded-xl transition-colors hover:bg-white/[0.03] flex items-start justify-between gap-2 group">
                     <div className="min-w-0 flex-1 flex items-start gap-3">
-                      <MapPin aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 mt-1 text-[#FB7185] shrink-0" />
+                      <MapPin aria-hidden="true" strokeWidth={1.7} className="w-4 h-4 mt-1 text-[#F08A9B] shrink-0" />
                       <div className="min-w-0 flex-1">
                         <dt className="text-[11px] font-medium text-[#94A8BC]">{t.fields.address}</dt>
                         <dd className="mt-0.5 text-[12.5px] sm:text-[13px] font-medium text-[#E2E8F0] leading-relaxed">
@@ -1150,7 +1144,7 @@ export function IsonilCardPage() {
                       aria-label={t.aria.copyAddress}
                       className={`isonil-icon-btn min-h-[44px] min-w-[44px] px-2 rounded-xl flex items-center justify-center shrink-0 no-print focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
                         copiedField === 'address'
-                          ? 'bg-[#25D366]/14 text-[#25D366]'
+                          ? 'bg-[#34D399]/14 text-[#34D399]'
                           : 'text-[#94A8BC] hover:text-white hover:bg-white/[0.06]'
                       }`}
                     >
@@ -1176,7 +1170,7 @@ export function IsonilCardPage() {
 
         {/* Quiet Executive Footer */}
         <footer
-          className={`isonil-enter isonil-delay-12 mt-6 sm:mt-9 pt-4 sm:pt-5 border-t border-[#94B0CC]/14 flex items-center justify-between gap-3 text-[11.5px] sm:text-xs text-[#94A8BC] px-1 ${langAnimClass}`}
+          className={`isonil-fade mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-[#9AB6D2]/12 flex items-center justify-between gap-3 text-[11.5px] sm:text-xs text-[#94A8BC] px-1 ${langAnimClass}`}
         >
           <a
             href={ISONIL_CONTACT.mapsHref}
@@ -1185,7 +1179,7 @@ export function IsonilCardPage() {
             aria-label={t.aria.locationAction}
             className="min-h-[44px] px-2 py-1 inline-flex items-center gap-1.5 text-[#B6C7D8] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] rounded-lg font-medium"
           >
-            <MapPin aria-hidden="true" strokeWidth={1.7} className="w-3.5 h-3.5 text-[#FB7185] shrink-0" />
+            <MapPin aria-hidden="true" strokeWidth={1.7} className="w-3.5 h-3.5 text-[#F08A9B] shrink-0" />
             <span>{t.cityCountry}</span>
           </a>
 
@@ -1286,9 +1280,9 @@ export function IsonilCardPage() {
         {toastMessage && (
           <div
             key={toastMessage}
-            className="isonil-toast-enter isonil-glass-toast pointer-events-auto max-w-md text-[#F8FAFC] text-xs sm:text-sm font-medium ps-3.5 pe-1.5 py-2 rounded-xl border border-[#79C8E8]/40 inline-flex items-center gap-2.5"
+            className="isonil-toast-enter isonil-glass-toast pointer-events-auto max-w-md text-[#F8FAFC] text-xs sm:text-sm font-medium ps-3.5 pe-1.5 py-2 rounded-xl border border-[#79C8E8]/35 inline-flex items-center gap-2.5"
           >
-            <Check aria-hidden="true" strokeWidth={2} className="w-4 h-4 text-[#25D366] shrink-0" />
+            <Check aria-hidden="true" strokeWidth={2} className="w-4 h-4 text-[#34D399] shrink-0" />
             <span>{toastMessage}</span>
             <button
               type="button"
