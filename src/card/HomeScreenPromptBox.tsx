@@ -179,15 +179,15 @@ export function HomeScreenPromptBox({
         <div className="flex items-start gap-3 min-w-0">
           <div
             aria-hidden="true"
-            className="isonil-glass-tile w-9 h-9 rounded-xl border border-[#79C8E8]/35 text-[#79C8E8] flex items-center justify-center shrink-0 mt-0.5"
+            className="isonil-icon-box w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
           >
-            <Smartphone className="w-[18px] h-[18px]" strokeWidth={1.65} />
+            <Smartphone className="w-[18px] h-[18px]" strokeWidth={1.75} />
           </div>
           <div className="min-w-0">
-            <h2 className="text-xs sm:text-[13px] font-semibold text-[#DFC57B] leading-snug">
+            <h2 className="text-xs sm:text-[13px] font-semibold text-[#F8FAFC] leading-snug">
               {t.homeScreenHint.title}
             </h2>
-            <p className="mt-0.5 text-[11.5px] sm:text-xs text-[#B6C7D8] leading-relaxed">
+            <p className="mt-0.5 text-[11.5px] sm:text-xs text-[#94A8BC] leading-relaxed">
               {t.homeScreenHint.subtitle}
             </p>
           </div>
@@ -197,36 +197,36 @@ export function HomeScreenPromptBox({
           type="button"
           onClick={handleDismiss}
           aria-label={t.homeScreenHint.dismissAria}
-          className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 -mt-1.5 rounded-xl text-[#94A8BC] hover:text-white hover:bg-white/[0.08] flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+          className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 -mt-1.5 rounded-xl text-[#94A8BC] hover:text-white hover:bg-[#142238] flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
         >
-          <X className="w-4 h-4" strokeWidth={1.7} />
+          <X className="w-4 h-4" strokeWidth={1.75} />
         </button>
       </div>
 
-      {/* Visual Step Cues inside a Recessed Glass Well */}
+      {/* Visual Step Cues inside a Recessed Well */}
       <div className="isonil-glass-well mt-3 rounded-xl border px-3 py-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
           {/* Step 1 Visual Keycap Cue */}
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <span
               aria-hidden="true"
-              className="isonil-glass-tile w-8 h-8 rounded-lg border border-[#79C8E8]/32 text-[#79C8E8] flex items-center justify-center shrink-0"
+              className="isonil-icon-box w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
             >
               {isIos ? (
-                <Share className="w-4 h-4" strokeWidth={1.7} />
+                <Share className="w-4 h-4" strokeWidth={1.75} />
               ) : (
-                <MoreVertical className="w-4 h-4" strokeWidth={1.7} />
+                <MoreVertical className="w-4 h-4" strokeWidth={1.75} />
               )}
             </span>
             <span className="text-[11.5px] sm:text-xs font-medium text-[#E2E8F0] leading-snug">
-              <span dir="ltr" className="ltr-isolate text-[#DFC57B] font-mono me-1.5">1.</span>
+              <span dir="ltr" className="ltr-isolate text-[#CBD5E1] font-mono me-1.5">1.</span>
               {step1Text}
             </span>
           </div>
 
           <ChevronRight
             aria-hidden="true"
-            strokeWidth={1.65}
+            strokeWidth={1.75}
             className="hidden sm:block w-3.5 h-3.5 text-[#94A8BC] rtl:rotate-180 shrink-0"
           />
 
@@ -234,12 +234,12 @@ export function HomeScreenPromptBox({
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <span
               aria-hidden="true"
-              className="isonil-glass-tile w-8 h-8 rounded-lg border border-[#79C8E8]/32 text-[#79C8E8] flex items-center justify-center shrink-0"
+              className="isonil-icon-box w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
             >
-              <PlusSquare className="w-4 h-4" strokeWidth={1.7} />
+              <PlusSquare className="w-4 h-4" strokeWidth={1.75} />
             </span>
             <span className="text-[11.5px] sm:text-xs font-medium text-[#E2E8F0] leading-snug">
-              <span dir="ltr" className="ltr-isolate text-[#DFC57B] font-mono me-1.5">2.</span>
+              <span dir="ltr" className="ltr-isolate text-[#CBD5E1] font-mono me-1.5">2.</span>
               {step2Text}
             </span>
           </div>
@@ -247,15 +247,15 @@ export function HomeScreenPromptBox({
 
         {/* Native One-Tap Install Action when supported by Android / Chromium */}
         {deferredPrompt && (
-          <div className="mt-2.5 pt-2.5 border-t border-[#79C8E8]/14">
+          <div className="mt-2.5 pt-2.5 border-t border-[#23354F]">
             <button
               type="button"
               onClick={handleNativeInstall}
-              className="isonil-btn isonil-glass-tile group w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#79C8E8]/40 text-[#F8FAFC] text-xs font-semibold inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+              className="isonil-btn isonil-glass-tile group w-full min-h-[44px] px-3.5 py-2 rounded-xl border text-[#F8FAFC] text-xs font-semibold inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
             >
               <Download
                 strokeWidth={1.75}
-                className="isonil-btn-icon w-4 h-4 text-[#79C8E8] shrink-0"
+                className="isonil-btn-icon w-4 h-4 text-[#E2E8F0] shrink-0"
               />
               <span>{t.homeScreenHint.installAction}</span>
             </button>

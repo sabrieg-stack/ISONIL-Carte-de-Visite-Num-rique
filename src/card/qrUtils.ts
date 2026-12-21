@@ -57,8 +57,8 @@ export async function downloadPermanentQrPng(filename: string): Promise<void> {
     margin: 4,
     errorCorrectionLevel: 'H' as const,
     color: {
-      dark: '#8AD4F2',
-      light: '#07111F',
+      dark: '#E2E8F0',
+      light: '#0B192C',
     },
   };
 

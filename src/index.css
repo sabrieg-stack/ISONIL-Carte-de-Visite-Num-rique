@@ -7,13 +7,15 @@
 
   --color-isonil-navy: #0B192C;
   --color-isonil-navy-deep: #081322;
-  --color-isonil-surface: #10223A;
-  --color-isonil-surface-elevated: #152D4B;
-  --color-isonil-gold: #DFC57B;
-  --color-isonil-gold-soft: #E9D59B;
+  --color-isonil-surface: #0F1D32;
+  --color-isonil-tile: #142238;
+  --color-isonil-tile-hover: #1A2B45;
+  --color-isonil-icon-bg: #1B2D47;
+  --color-isonil-border: #23354F;
+  --color-isonil-border-icon: #2A3F5C;
+  --color-isonil-border-hover: #354F73;
+  --color-isonil-icon: #E2E8F0;
   --color-isonil-red: #E50914;
-  --color-isonil-light-blue: #79C8E8;
-  --color-isonil-sky-blue: #9DD8F0;
   --color-isonil-silver: #CBD5E1;
   --color-isonil-gray: #94A8BC;
 }
@@ -37,7 +39,7 @@ button {
 }
 
 ::selection {
-  background-color: rgba(121, 200, 232, 0.26);
+  background-color: rgba(226, 232, 240, 0.22);
   color: #F8FAFC;
 }
 
@@ -93,138 +95,102 @@ button {
 }
 
 /* ==========================================================================
-   ISONIL Calm Executive Navy Surface System
-   Soft matte depth on #0B192C engineered for extended eye comfort, low glare,
-   gentle surface contrast (<=10% lightness step), and single-elevation poise.
+   ISONIL Unified Corporate Navy Surface System
+   Single disciplined palette: #0B192C canvas, #142238 card surfaces,
+   #23354F hairline borders, #E2E8F0 icons, #E50914 strictly in the logo.
+   Zero scattered accents, zero glowing rims.
    ========================================================================== */
 .isonil-glass-shell {
-  background: linear-gradient(
-    180deg,
-    rgba(16, 34, 58, 0.94) 0%,
-    rgba(12, 26, 46, 0.97) 100%
-  );
-  border-color: rgba(154, 182, 210, 0.13);
-  box-shadow:
-    0 22px 48px -28px rgba(2, 7, 16, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+  background-color: #0F1D32;
+  border-color: #23354F;
+  box-shadow: 0 20px 44px -30px rgba(2, 6, 14, 0.85);
 }
 
 .isonil-glass-header {
-  background: linear-gradient(
-    180deg,
-    rgba(10, 22, 39, 0.65) 0%,
-    rgba(15, 32, 54, 0.25) 100%
-  );
+  background-color: #0D192B;
 }
 
 .isonil-glass-logo {
-  background: linear-gradient(
-    145deg,
-    rgba(22, 45, 74, 0.9) 0%,
-    rgba(10, 22, 39, 0.96) 100%
-  );
-  box-shadow:
-    0 10px 24px -14px rgba(0, 0, 0, 0.78),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-color: #142238;
+  border-color: #2A3F5C;
 }
 
 .isonil-glass-switcher {
-  background: rgba(13, 28, 49, 0.88);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-color: rgba(154, 182, 210, 0.15);
-  box-shadow: 0 6px 18px -12px rgba(2, 6, 14, 0.65);
+  background-color: #0F1D32;
+  border-color: #23354F;
 }
 
-/* Calm velvet-matte action tile — zero harsh double borders or visual glare */
-.isonil-glass-tile {
-  background: rgba(20, 41, 68, 0.66);
-  border-color: rgba(154, 182, 210, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-.isonil-glass-tile:hover {
-  background: rgba(25, 50, 82, 0.86);
-  border-color: rgba(121, 200, 232, 0.34);
-}
-
-.isonil-glass-tile:active {
-  background: rgba(22, 46, 75, 0.95);
-  border-color: rgba(121, 200, 232, 0.5);
-}
-
-/* Primary executive action card (Quote Request — warm, restrained brushed-gold poise) */
+/* Unified matte action card / button — identical background & border, zero glow */
+.isonil-glass-tile,
 .isonil-gold-cta {
-  background: linear-gradient(
-    168deg,
-    rgba(223, 197, 123, 0.14) 0%,
-    rgba(22, 43, 71, 0.9) 56%,
-    rgba(16, 33, 56, 0.94) 100%
-  );
-  border-color: rgba(223, 197, 123, 0.38);
-  box-shadow:
-    0 10px 24px -18px rgba(223, 197, 123, 0.24),
-    inset 0 1px 0 rgba(255, 246, 218, 0.16);
+  background-color: #142238;
+  border-color: #23354F;
+  box-shadow: none;
 }
 
+.isonil-glass-tile:hover,
 .isonil-gold-cta:hover {
-  background: linear-gradient(
-    168deg,
-    rgba(223, 197, 123, 0.21) 0%,
-    rgba(27, 52, 84, 0.94) 56%,
-    rgba(19, 39, 65, 0.96) 100%
-  );
-  border-color: rgba(233, 213, 155, 0.64);
+  background-color: #1A2B45;
+  border-color: #354F73;
 }
 
-/* Tapered brushed-gold architectural divider rules flanking calm section headings */
+.isonil-glass-tile:active,
+.isonil-gold-cta:active {
+  background-color: #172740;
+  border-color: #3D5A82;
+}
+
+/* Unified recessed icon container inside every action card */
+.isonil-icon-box {
+  background-color: #1B2D47;
+  border: 1px solid #2A3F5C;
+  color: #E2E8F0;
+}
+
+.group:hover .isonil-icon-box {
+  background-color: #213654;
+  border-color: #354F73;
+  color: #FFFFFF;
+}
+
+/* Subtle uniform divider rules flanking centered section headings */
 .isonil-gold-rule-start {
-  background: linear-gradient(90deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
+  background: linear-gradient(90deg, rgba(35, 53, 79, 0) 0%, #23354F 100%);
 }
 
 [dir="rtl"] .isonil-gold-rule-start {
-  background: linear-gradient(270deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
+  background: linear-gradient(270deg, rgba(35, 53, 79, 0) 0%, #23354F 100%);
 }
 
 .isonil-gold-rule-end {
-  background: linear-gradient(270deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
+  background: linear-gradient(270deg, rgba(35, 53, 79, 0) 0%, #23354F 100%);
 }
 
 [dir="rtl"] .isonil-gold-rule-end {
-  background: linear-gradient(90deg, rgba(223, 197, 123, 0) 0%, rgba(223, 197, 123, 0.36) 100%);
+  background: linear-gradient(90deg, rgba(35, 53, 79, 0) 0%, #23354F 100%);
 }
 
 .isonil-glass-well {
-  background: rgba(8, 19, 34, 0.66);
-  border-color: rgba(154, 182, 210, 0.12);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
+  background-color: #0B192C;
+  border-color: #23354F;
+  box-shadow: none;
 }
 
 .isonil-glass-sheet {
-  background: linear-gradient(
-    180deg,
-    rgba(16, 35, 60, 0.98) 0%,
-    rgba(11, 25, 44, 0.99) 100%
-  );
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
-  border-color: rgba(154, 182, 210, 0.18);
-  box-shadow:
-    0 28px 68px -18px rgba(1, 5, 12, 0.92),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #0F1D32;
+  border-color: #23354F;
+  box-shadow: 0 28px 64px -20px rgba(1, 5, 12, 0.92);
 }
 
 .isonil-glass-toast {
-  background: rgba(13, 30, 52, 0.96);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.85);
+  background-color: #142238;
+  border-color: #2A3F5C;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.85);
 }
 
 /* ==========================================================================
    ISONIL Instant-Availability Motion System
    Pure CSS, compositor-only (transform & opacity), zero arrival delay.
-   Every brand element and control is visible immediately and settles smoothly.
    ========================================================================== */
 :root {
   --isonil-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -353,7 +319,6 @@ button {
   animation-delay: calc(var(--isonil-stagger) * 6);
 }
 
-/* Smooth non-remounting language switch cross-settle */
 .isonil-lang-a {
   animation: isonil-lang-settle-a var(--isonil-dur-lang) var(--isonil-ease-out) backwards;
 }
@@ -362,7 +327,6 @@ button {
   animation: isonil-lang-settle-b var(--isonil-dur-lang) var(--isonil-ease-out) backwards;
 }
 
-/* Modal, bottom-sheet, toast, and confirmation icon entrances */
 .isonil-backdrop-enter {
   animation: isonil-fade-in 180ms ease-out backwards;
 }
@@ -392,7 +356,6 @@ button {
   animation: isonil-check-pop 180ms var(--isonil-ease-out) backwards;
 }
 
-/* Tactile button & control interactions — <=200ms smooth settling */
 .isonil-btn,
 .isonil-btn-primary,
 .isonil-icon-btn,
@@ -401,21 +364,20 @@ button {
     transform 170ms var(--isonil-ease-out),
     background-color 180ms ease,
     border-color 180ms ease,
-    color 160ms ease,
-    box-shadow 190ms ease;
+    color 160ms ease;
 }
 
 .isonil-btn-icon {
-  transition: transform 170ms var(--isonil-ease-out), background-color 180ms ease, color 160ms ease;
+  transition:
+    transform 170ms var(--isonil-ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 160ms ease;
 }
 
-.isonil-btn:active {
-  transform: scale(0.982);
-  transition-duration: 90ms;
-}
-
+.isonil-btn:active,
 .isonil-btn-primary:active {
-  transform: scale(0.986);
+  transform: scale(0.984);
   transition-duration: 90ms;
 }
 
@@ -430,22 +392,14 @@ button {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .isonil-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 22px -14px rgba(2, 9, 20, 0.78);
-  }
-
-  .isonil-btn:hover .isonil-btn-icon {
-    transform: scale(1.04);
-  }
-
+  .isonil-btn:hover,
   .isonil-btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 12px 26px -14px rgba(121, 200, 232, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
+  .isonil-btn:hover .isonil-btn-icon,
   .isonil-btn-primary:hover .isonil-btn-icon {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
 
   .isonil-icon-btn:hover {
@@ -453,8 +407,7 @@ button {
   }
 
   .isonil-qr-frame:hover {
-    transform: translateY(-1.5px) scale(1.01);
-    box-shadow: 0 16px 32px -16px rgba(121, 200, 232, 0.32);
+    transform: translateY(-1.5px);
   }
 }
 
@@ -463,7 +416,6 @@ button {
     background-color 170ms ease,
     border-color 170ms ease,
     color 160ms ease,
-    box-shadow 170ms ease,
     transform 110ms var(--isonil-ease-tactile);
 }
 
@@ -523,17 +475,15 @@ button {
   *::after {
     animation: none !important;
     transition: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
   }
   .isonil-glass-shell,
   .isonil-glass-header,
   .isonil-glass-sheet {
-    background: #10223A !important;
+    background: #0F1D32 !important;
   }
   .isonil-glass-tile,
   .isonil-glass-well {
-    background: #152D4B !important;
+    background: #142238 !important;
   }
   .no-print {
     display: none !important;

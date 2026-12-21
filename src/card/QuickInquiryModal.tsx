@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { Briefcase, Check, Copy, Mail, MessageCircle, X } from 'lucide-react';
+import { Briefcase, Check, Copy, Mail, X } from 'lucide-react';
 import { ISONIL_CONTACT } from './constants';
+import { WhatsAppIcon } from './SocialIcons';
 import type { CardTranslation } from './translations';
 import { useModalSheet } from './useModalSheet';
 
@@ -89,15 +90,15 @@ export function QuickInquiryModal({
           <div className="flex items-start gap-3 min-w-0">
             <div
               aria-hidden="true"
-              className="isonil-glass-tile w-10 h-10 rounded-xl border border-[#DFC57B]/45 text-[#DFC57B] flex items-center justify-center shrink-0 mt-0.5"
+              className="isonil-icon-box w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
             >
-              <Briefcase className="w-5 h-5" strokeWidth={1.65} />
+              <Briefcase className="w-5 h-5" strokeWidth={1.75} />
             </div>
             <div className="min-w-0">
-              <h3 id="isonil-inquiry-title" className="text-lg font-semibold text-[#DFC57B] leading-snug">
+              <h3 id="isonil-inquiry-title" className="text-lg font-semibold text-[#F8FAFC] leading-snug">
                 {t.inquiry.modalTitle}
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-[#B6C7D8] leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#94A8BC] leading-relaxed">
                 {t.inquiry.modalSubtitle}
               </p>
             </div>
@@ -108,15 +109,15 @@ export function QuickInquiryModal({
             type="button"
             onClick={onClose}
             aria-label={t.actions.close}
-            className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 -mt-1 rounded-xl text-[#CBD5E1] hover:bg-white/[0.08] hover:text-white flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+            className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 -mt-1 rounded-xl text-[#CBD5E1] hover:bg-[#1B2D47] hover:text-white flex items-center justify-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
           >
-            <X className="w-5 h-5" strokeWidth={1.65} />
+            <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
         </div>
 
         {/* Topic Selector */}
-        <div className="mt-5 pt-4 border-t border-[#79C8E8]/15">
-          <p className="text-xs font-medium text-[#DFC57B] mb-2.5">{t.inquiry.topicLabel}</p>
+        <div className="mt-5 pt-4 border-t border-[#23354F]">
+          <p className="text-xs font-medium text-[#CBD5E1] mb-2.5">{t.inquiry.topicLabel}</p>
           <div className="grid grid-cols-2 gap-2" role="group" aria-label={t.inquiry.topicLabel}>
             {TOPIC_KEYS.map((key) => {
               const selected = topic === key;
@@ -126,10 +127,10 @@ export function QuickInquiryModal({
                   type="button"
                   onClick={() => setTopic(key)}
                   aria-pressed={selected}
-                  className={`isonil-tab-btn min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
+                  className={`isonil-tab-btn min-h-[44px] px-3 py-2 rounded-xl text-xs font-medium text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer ${
                     selected
-                      ? 'bg-gradient-to-b from-[#79C8E8]/26 via-[#163457]/90 to-[#0E223B]/95 border border-[#79C8E8]/60 text-[#F8FAFC] shadow-[0_6px_16px_-10px_rgba(121,200,232,0.5),inset_0_1px_0_rgba(255,255,255,0.22)]'
-                      : 'isonil-glass-well border text-[#B6C7D8] hover:text-white hover:border-[#79C8E8]/40'
+                      ? 'bg-[#1B2D47] border border-[#354F73] text-[#FFFFFF]'
+                      : 'isonil-glass-well border text-[#94A8BC] hover:text-white hover:border-[#354F73]'
                   }`}
                 >
                   {t.inquiry.topics[key]}
@@ -145,7 +146,7 @@ export function QuickInquiryModal({
             <div>
               <label
                 htmlFor="isonil-inq-name"
-                className="block text-xs font-medium text-[#B6C7D8] mb-1.5"
+                className="block text-xs font-medium text-[#CBD5E1] mb-1.5"
               >
                 {t.inquiry.nameLabel}
               </label>
@@ -156,14 +157,14 @@ export function QuickInquiryModal({
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
                 placeholder={t.inquiry.namePlaceholder}
-                className="isonil-glass-well w-full min-h-[44px] px-3.5 py-2 rounded-xl border focus:border-[#79C8E8]/70 focus:ring-1 focus:ring-[#79C8E8]/40 focus:outline-none text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#6B8299] transition-colors"
+                className="isonil-glass-well w-full min-h-[44px] px-3.5 py-2 rounded-xl border focus:border-[#3D5A82] focus:outline-none text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#6B8299] transition-colors"
               />
             </div>
 
             <div>
               <label
                 htmlFor="isonil-inq-company"
-                className="block text-xs font-medium text-[#B6C7D8] mb-1.5"
+                className="block text-xs font-medium text-[#CBD5E1] mb-1.5"
               >
                 {t.inquiry.companyLabel}
               </label>
@@ -174,7 +175,7 @@ export function QuickInquiryModal({
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder={t.inquiry.companyPlaceholder}
-                className="isonil-glass-well w-full min-h-[44px] px-3.5 py-2 rounded-xl border focus:border-[#79C8E8]/70 focus:ring-1 focus:ring-[#79C8E8]/40 focus:outline-none text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#6B8299] transition-colors"
+                className="isonil-glass-well w-full min-h-[44px] px-3.5 py-2 rounded-xl border focus:border-[#3D5A82] focus:outline-none text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#6B8299] transition-colors"
               />
             </div>
           </div>
@@ -182,7 +183,7 @@ export function QuickInquiryModal({
           <div>
             <label
               htmlFor="isonil-inq-details"
-              className="block text-xs font-medium text-[#B6C7D8] mb-1.5"
+              className="block text-xs font-medium text-[#CBD5E1] mb-1.5"
             >
               {t.inquiry.detailsLabel}
             </label>
@@ -192,47 +193,47 @@ export function QuickInquiryModal({
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               placeholder={t.inquiry.detailsPlaceholder}
-              className="isonil-glass-well w-full px-3.5 py-2.5 rounded-xl border focus:border-[#79C8E8]/70 focus:ring-1 focus:ring-[#79C8E8]/40 focus:outline-none text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#6B8299] leading-relaxed resize-none transition-colors"
+              className="isonil-glass-well w-full px-3.5 py-2.5 rounded-xl border focus:border-[#3D5A82] focus:outline-none text-base sm:text-sm text-[#F8FAFC] placeholder:text-[#6B8299] leading-relaxed resize-none transition-colors"
             />
           </div>
         </div>
 
         {/* Direct Dispatch Actions */}
-        <div className="mt-5 pt-4 border-t border-[#79C8E8]/15 space-y-2.5">
+        <div className="mt-5 pt-4 border-t border-[#23354F] space-y-2.5">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`isonil-btn isonil-gold-cta w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-[#FFFFFF] text-sm font-semibold ${
+            className={`isonil-btn isonil-glass-tile w-full min-h-[48px] px-4 py-2.5 rounded-xl border text-[#FFFFFF] text-sm font-semibold ${
               isRtl ? '' : 'tracking-[0.01em]'
-            } flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC57B]`}
+            } flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC]`}
           >
-            <MessageCircle className="isonil-btn-icon w-4 h-4 text-[#DFC57B] shrink-0" strokeWidth={1.75} />
+            <WhatsAppIcon className="isonil-btn-icon w-[18px] h-[18px] text-[#25D366] shrink-0" />
             <span>{t.inquiry.sendWhatsapp}</span>
           </a>
 
           <div className="grid grid-cols-2 gap-2.5">
             <a
               href={emailUrl}
-              className="isonil-btn isonil-glass-tile group min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8]"
+              className="isonil-btn isonil-glass-tile group min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC]"
             >
-              <Mail className="isonil-btn-icon w-4 h-4 text-[#79C8E8] group-hover:text-[#9DD8F0] shrink-0" strokeWidth={1.65} />
+              <Mail className="isonil-btn-icon w-4 h-4 text-[#3B82F6] shrink-0" strokeWidth={1.75} />
               <span className="truncate">{t.inquiry.sendEmail}</span>
             </a>
 
             <button
               type="button"
               onClick={() => onCopyMessage(formattedMessage)}
-              className="isonil-btn isonil-glass-tile group min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+              className="isonil-btn isonil-glass-tile group min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
             >
               {messageCopied ? (
                 <>
-                  <Check className="isonil-check-pop w-4 h-4 text-[#34D399] shrink-0" strokeWidth={1.9} />
-                  <span className="text-[#34D399] truncate">{t.actions.copied}</span>
+                  <Check className="isonil-check-pop w-4 h-4 text-[#FFFFFF] shrink-0" strokeWidth={1.75} />
+                  <span className="text-[#FFFFFF] truncate">{t.actions.copied}</span>
                 </>
               ) : (
                 <>
-                  <Copy className="isonil-btn-icon w-4 h-4 text-[#79C8E8] group-hover:text-[#9DD8F0] shrink-0" strokeWidth={1.65} />
+                  <Copy className="isonil-btn-icon w-4 h-4 text-[#E2E8F0] group-hover:text-white shrink-0" strokeWidth={1.75} />
                   <span className="truncate">{t.inquiry.copyMessage}</span>
                 </>
               )}

@@ -113,30 +113,30 @@ export function FavoritesModal({
 
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 id="isonil-favorites-title" className="text-lg font-semibold text-[#DFC57B]">
+            <h3 id="isonil-favorites-title" className="text-lg font-semibold text-[#F8FAFC]">
               {t.favoritesModal.title}
             </h3>
-            <p className="mt-1 text-sm text-[#B6C7D8]">{t.favoritesModal.subtitle}</p>
+            <p className="mt-1 text-sm text-[#94A8BC]">{t.favoritesModal.subtitle}</p>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={t.actions.close}
-            className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 -mt-1 rounded-xl text-[#CBD5E1] hover:bg-white/[0.08] hover:text-white flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+            className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 -mt-1 rounded-xl text-[#CBD5E1] hover:bg-[#1B2D47] hover:text-white flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
           >
-            <X className="w-5 h-5" strokeWidth={1.65} />
+            <X className="w-5 h-5" strokeWidth={1.75} />
           </button>
         </div>
 
         {/* Local favorite toggle */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 py-3.5 border-y border-[#79C8E8]/15">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 py-3.5 border-y border-[#23354F]">
           <div className="flex items-center gap-2.5 min-w-0">
             <Bookmark
-              className={`w-5 h-5 shrink-0 ${
-                isFavorite ? 'fill-[#DFC57B] text-[#DFC57B]' : 'text-[#94A8BC]'
+              className={`w-5 h-5 shrink-0 text-[#E2E8F0] ${
+                isFavorite ? 'fill-[#E2E8F0]' : ''
               }`}
-              strokeWidth={1.65}
+              strokeWidth={1.75}
             />
             <span className="text-sm font-medium text-[#F8FAFC] truncate">
               {isFavorite ? t.actions.savedInFavorites : t.favoritesModal.savedStatusLabel}
@@ -145,38 +145,34 @@ export function FavoritesModal({
           <button
             type="button"
             onClick={onToggleFavorite}
-            className={`isonil-btn min-h-[44px] px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer ${
-              isFavorite
-                ? 'isonil-glass-tile border text-[#F1F5F9]'
-                : 'border border-[#79C8E8]/50 hover:border-[#9DD8F0] bg-gradient-to-b from-[#79C8E8]/26 via-[#163457]/88 to-[#0E223B]/95 text-[#F8FAFC] shadow-[0_8px_20px_-10px_rgba(121,200,232,0.42)]'
-            }`}
+            className="isonil-btn isonil-glass-tile min-h-[44px] px-3.5 py-2 rounded-lg border text-[#F1F5F9] hover:text-white text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
           >
             {isFavorite ? t.favoritesModal.toggleRemove : t.favoritesModal.toggleSave}
           </button>
         </div>
 
         {/* Transparent explanation about browser bookmarking */}
-        <p className="mt-4 text-xs sm:text-sm text-[#B6C7D8] leading-relaxed">
+        <p className="mt-4 text-xs sm:text-sm text-[#94A8BC] leading-relaxed">
           {t.favoritesModal.browserNote}
         </p>
 
-        <div className="mt-4 divide-y divide-[#79C8E8]/14">
+        <div className="mt-4 divide-y divide-[#23354F]">
           {platformGuides.map((guide) => {
             const Icon = guide.icon;
             const isCurrent = guide.id === currentPlatform;
             return (
               <div key={guide.id} className="py-3 flex items-start gap-3">
-                <Icon className="w-4 h-4 text-[#79C8E8] mt-0.5 shrink-0" strokeWidth={1.65} />
+                <Icon className="w-4 h-4 text-[#E2E8F0] mt-0.5 shrink-0" strokeWidth={1.75} />
                 <div>
                   <p className="text-sm font-semibold text-[#F8FAFC] flex flex-wrap items-center gap-x-2">
                     <span>{guide.title}</span>
                     {isCurrent && (
-                      <span className="text-xs font-medium text-[#DFC57B]">
+                      <span className="text-xs font-medium text-[#94A8BC]">
                         · {t.favoritesModal.currentDeviceLabel}
                       </span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-xs sm:text-sm text-[#B6C7D8] leading-relaxed">
+                  <p className="mt-0.5 text-xs sm:text-sm text-[#94A8BC] leading-relaxed">
                     {guide.steps}
                   </p>
                 </div>
@@ -189,23 +185,23 @@ export function FavoritesModal({
         <div className="isonil-glass-well mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5">
           <span
             dir="ltr"
-            className="ltr-isolate font-mono text-xs text-[#79C8E8] break-all"
+            className="ltr-isolate font-mono text-xs text-[#E2E8F0] break-all"
           >
             {ISONIL_CONTACT.cardCanonicalUrl}
           </span>
           <button
             type="button"
             onClick={onCopyUrl}
-            className="isonil-btn isonil-glass-tile group min-h-[44px] px-4 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+            className="isonil-btn isonil-glass-tile group min-h-[44px] px-4 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
           >
             {urlCopied ? (
               <>
-                <Check className="isonil-check-pop w-4 h-4 text-[#34D399]" strokeWidth={1.9} />
-                <span className="text-[#34D399]">{t.actions.copied}</span>
+                <Check className="isonil-check-pop w-4 h-4 text-[#FFFFFF]" strokeWidth={1.75} />
+                <span className="text-[#FFFFFF]">{t.actions.copied}</span>
               </>
             ) : (
               <>
-                <Copy className="isonil-btn-icon w-4 h-4 text-[#79C8E8] group-hover:text-[#9DD8F0]" strokeWidth={1.65} />
+                <Copy className="isonil-btn-icon w-4 h-4 text-[#E2E8F0] group-hover:text-white" strokeWidth={1.75} />
                 <span>{t.actions.copyLink}</span>
               </>
             )}

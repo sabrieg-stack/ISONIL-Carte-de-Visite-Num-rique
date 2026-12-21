@@ -60,11 +60,11 @@ export function QrCodePanel({
         className="isonil-glass-shell relative overflow-hidden flex flex-col rounded-2xl border p-5 sm:p-6 min-w-0"
       >
         <div className="relative z-10 flex flex-col items-center text-center">
-          {/* Calm Gold Section Header */}
+          {/* Uniform Section Header */}
           <div className={`w-full flex items-center gap-3.5 mb-2.5 ${langAnimClass}`}>
             <span aria-hidden="true" className="isonil-gold-rule-start h-px flex-1" />
             <p
-              className={`text-[#DFC57B] font-semibold shrink-0 ${
+              className={`text-[#CBD5E1] font-semibold shrink-0 ${
                 isRtl ? 'text-[12.5px] sm:text-[13px]' : 'text-[12px] sm:text-[12.5px] tracking-[0.03em]'
               }`}
             >
@@ -79,17 +79,17 @@ export function QrCodePanel({
           >
             {t.sections.qrTitle}
           </h2>
-          <p className={`mt-1 text-xs text-[#9EB2C6] leading-relaxed max-w-[260px] ${langAnimClass}`}>
+          <p className={`mt-1 text-xs text-[#94A8BC] leading-relaxed max-w-[260px] ${langAnimClass}`}>
             {t.sections.qrSubtitle}
           </p>
 
-          {/* High-contrast Scannable Permanent QR Code (#8AD4F2 on #07111F — 11.5:1 contrast ratio) */}
+          {/* High-contrast Scannable Permanent QR Code (#E2E8F0 on #0B192C) */}
           <button
             type="button"
             onClick={() => setIsExpanded(true)}
             aria-haspopup="dialog"
             aria-label={`${t.actions.enlargeQr} — ${t.aria.qrCodeImage}`}
-            className="isonil-qr-frame group relative mt-5 w-full max-w-[208px] sm:max-w-[218px] rounded-2xl bg-[#07111F] border border-[#79C8E8]/38 hover:border-[#8AD4F2]/75 p-3 shadow-[0_14px_28px_-18px_rgba(121,200,232,0.28)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#79C8E8] cursor-pointer"
+            className="isonil-qr-frame group relative mt-5 w-full max-w-[208px] sm:max-w-[218px] rounded-2xl bg-[#0B192C] border border-[#23354F] hover:border-[#354F73] p-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#94A8BC] cursor-pointer"
           >
             <div className="w-full aspect-square">
               <div className="qr-svg-container w-full h-full">
@@ -101,7 +101,7 @@ export function QrCodePanel({
                 >
                   <path
                     d={qrMatrix.pathData}
-                    className="fill-[#8AD4F2] group-hover:fill-[#A7E0F7] transition-colors duration-200"
+                    className="fill-[#E2E8F0] group-hover:fill-[#FFFFFF] transition-colors duration-200"
                   />
                 </svg>
               </div>
@@ -110,18 +110,15 @@ export function QrCodePanel({
           </button>
 
           <p
-            className={`mt-3 text-xs font-medium text-[#9EB2C6] select-none ${
+            className={`mt-3 text-xs font-medium text-[#94A8BC] select-none ${
               isRtl ? '' : 'tracking-[0.02em]'
             } ${langAnimClass}`.trim()}
           >
             {t.sections.qrScanCaption}
           </p>
 
-          {/* Subtle clean separator */}
-          <div
-            aria-hidden="true"
-            className="my-4 w-full h-px bg-gradient-to-r from-transparent via-[#94B0CC]/20 to-transparent"
-          />
+          {/* Clean uniform hairline divider */}
+          <div aria-hidden="true" className="my-4 w-full h-px bg-[#23354F]" />
 
           {/* Direct Permanent Link */}
           <div className={`w-full ${langAnimClass}`}>
@@ -134,7 +131,7 @@ export function QrCodePanel({
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
-                className="ltr-isolate font-mono text-xs sm:text-[12.5px] font-medium text-[#79C8E8] hover:text-[#9DD8F0] transition-colors break-all"
+                className="ltr-isolate font-mono text-xs sm:text-[12.5px] font-medium text-[#E2E8F0] hover:text-white transition-colors break-all"
               >
                 {ISONIL_CONTACT.cardCanonicalUrl}
               </a>
@@ -147,16 +144,16 @@ export function QrCodePanel({
               type="button"
               onClick={onCopyUrl}
               aria-label={t.aria.copyCardUrl}
-              className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+              className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
             >
               {urlCopied ? (
                 <>
-                  <Check strokeWidth={1.9} className="isonil-check-pop w-4 h-4 text-[#34D399] shrink-0" />
-                  <span className="text-[#34D399] truncate">{t.actions.copied}</span>
+                  <Check strokeWidth={1.75} className="isonil-check-pop w-4 h-4 text-[#FFFFFF] shrink-0" />
+                  <span className="text-[#FFFFFF] truncate">{t.actions.copied}</span>
                 </>
               ) : (
                 <>
-                  <Copy strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#79C8E8] group-hover:text-[#9DD8F0] shrink-0" />
+                  <Copy strokeWidth={1.75} className="isonil-btn-icon w-4 h-4 text-[#E2E8F0] group-hover:text-white shrink-0" />
                   <span className="truncate">{t.actions.copyLink}</span>
                 </>
               )}
@@ -167,9 +164,9 @@ export function QrCodePanel({
               onClick={handleDownloadPng}
               disabled={isDownloading}
               aria-label={t.actions.downloadQr}
-              className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+              className="isonil-btn isonil-glass-tile group min-w-0 min-h-[46px] px-2.5 sm:px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-[11.5px] sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
             >
-              <Download strokeWidth={1.7} className="isonil-btn-icon w-4 h-4 text-[#5EEAD4] group-hover:text-[#99F6E4] shrink-0" />
+              <Download strokeWidth={1.75} className="isonil-btn-icon w-4 h-4 text-[#E2E8F0] group-hover:text-white shrink-0" />
               <span className="truncate">{t.actions.downloadQr}</span>
             </button>
           </div>
@@ -180,9 +177,9 @@ export function QrCodePanel({
             onClick={() => setIsExpanded(true)}
             aria-haspopup="dialog"
             aria-label={t.actions.enlargeQr}
-            className="mt-1.5 no-print min-h-[44px] px-3 rounded-lg text-xs font-medium text-[#94A8BC] hover:text-[#79C8E8] hover:bg-white/[0.04] inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+            className="mt-1.5 no-print min-h-[44px] px-3 rounded-lg text-xs font-medium text-[#94A8BC] hover:text-white hover:bg-[#142238] inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
           >
-            <Maximize2 strokeWidth={1.65} className="w-3.5 h-3.5 text-[#79C8E8] shrink-0" />
+            <Maximize2 strokeWidth={1.75} className="w-3.5 h-3.5 text-[#E2E8F0] shrink-0" />
             <span>{t.actions.enlargeQr}</span>
           </button>
         </div>
@@ -211,7 +208,7 @@ export function QrCodePanel({
             <div className="flex items-center justify-between gap-3">
               <h3
                 id="isonil-qr-modal-title"
-                className="text-base font-semibold text-[#DFC57B] text-start"
+                className="text-base font-semibold text-[#F8FAFC] text-start"
               >
                 {t.qrModal.title}
               </h3>
@@ -220,15 +217,15 @@ export function QrCodePanel({
                 type="button"
                 onClick={handleCloseExpanded}
                 aria-label={t.actions.close}
-                className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 rounded-xl text-[#CBD5E1] hover:bg-white/[0.08] hover:text-white flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+                className="isonil-icon-btn min-h-[44px] min-w-[44px] -me-2 rounded-xl text-[#CBD5E1] hover:bg-[#1B2D47] hover:text-white flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
               >
                 <X strokeWidth={1.75} className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="mt-1 text-sm text-[#B6C7D8] text-start">{t.qrModal.subtitle}</p>
+            <p className="mt-1 text-sm text-[#94A8BC] text-start">{t.qrModal.subtitle}</p>
 
-            <div className="mt-4 sm:mt-5 mx-auto w-full max-w-[268px] sm:max-w-[292px] rounded-2xl bg-[#07111F] border border-[#79C8E8]/48 p-3.5 shadow-[0_14px_34px_-16px_rgba(121,200,232,0.3)]">
+            <div className="mt-4 sm:mt-5 mx-auto w-full max-w-[268px] sm:max-w-[292px] rounded-2xl bg-[#0B192C] border border-[#23354F] p-3.5">
               <div className="w-full aspect-square">
                 <div className="qr-svg-container w-full h-full">
                   <svg
@@ -238,14 +235,14 @@ export function QrCodePanel({
                     xmlns="http://www.w3.org/2000/svg"
                     shapeRendering="crispEdges"
                   >
-                    <path d={qrMatrix.pathData} fill="#8AD4F2" />
+                    <path d={qrMatrix.pathData} fill="#E2E8F0" />
                   </svg>
                 </div>
               </div>
             </div>
 
             <p
-              className={`mt-3 text-xs font-medium text-[#9EB2C6] select-none ${
+              className={`mt-3 text-xs font-medium text-[#94A8BC] select-none ${
                 isRtl ? '' : 'tracking-[0.02em]'
               }`}
             >
@@ -253,7 +250,7 @@ export function QrCodePanel({
             </p>
 
             <div className="mt-3">
-              <p dir="ltr" className="ltr-isolate font-mono text-xs font-medium text-[#79C8E8] break-all">
+              <p dir="ltr" className="ltr-isolate font-mono text-xs font-medium text-[#E2E8F0] break-all">
                 {ISONIL_CONTACT.cardCanonicalUrl}
               </p>
               <p className="mt-1.5 text-xs text-[#94A8BC]">{t.qrModal.scanHint}</p>
@@ -264,15 +261,15 @@ export function QrCodePanel({
                 type="button"
                 onClick={handleDownloadPng}
                 disabled={isDownloading}
-                className="isonil-btn-primary min-h-[46px] px-3 py-2 rounded-xl border border-[#79C8E8]/55 hover:border-[#9DD8F0] bg-[#79C8E8]/18 hover:bg-[#79C8E8]/26 text-[#F8FAFC] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+                className="isonil-btn isonil-glass-tile min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
               >
-                <Download strokeWidth={1.75} className="isonil-btn-icon w-4 h-4 text-[#79C8E8] shrink-0" />
+                <Download strokeWidth={1.75} className="isonil-btn-icon w-4 h-4 text-[#E2E8F0] shrink-0" />
                 <span>{t.actions.downloadQr}</span>
               </button>
               <button
                 type="button"
                 onClick={handleCloseExpanded}
-                className="isonil-btn isonil-glass-tile min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#79C8E8] cursor-pointer"
+                className="isonil-btn isonil-glass-tile min-h-[46px] px-3 py-2 rounded-xl border text-[#F1F5F9] hover:text-white text-xs sm:text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#94A8BC] cursor-pointer"
               >
                 {t.actions.close}
               </button>
