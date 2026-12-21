@@ -2,13 +2,13 @@
   "id": "/",
   "name": "ISONIL — Carte de Visite Numérique",
   "short_name": "ISONIL",
-  "description": "Carte de visite numérique officielle d'ISONIL — Solutions d'Isolation Thermique Industrielle au Maroc.",
+  "description": "Carte de visite numérique officielle d'ISONIL — Solutions d'Isolation Thermique Industrielle.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#10171D",
-  "theme_color": "#10171D",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
   "icons": [
     {
       "src": "/assets/isonil-logo-transparent.png",
